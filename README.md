@@ -19,3 +19,9 @@ Open http://127.0.0.1:8173/playground. Choose a persona or like Awards Racing, t
 ### Stable recommendations
 
 Use **Lock next 5** under Up next in the playground or the For you Dev panel. Turning it off immediately reranks eligible games. The feed remembers this setting locally. The playground has its own toggle and Reset demo restores the default. With the lock on, the next five games stay in order while scores update. The sixth upcoming slot is the first that can move. Advancing consumes one reservation and fills the open slot. A new persona or reset starts a fresh queue. These reservations are logical only. No additional games are loaded.
+
+### Adaptive discovery experiment
+
+In the playground, switch Adaptive discovery on to compare against fixed 80/20 without resetting feedback. Disable Lock next 5 for an immediate comparison. Gold marks discovery slots in the next 20. Locked picks retain their selection method until consumed.
+
+The experimental policy uses 60% discovery for a fresh profile, 40% while learning and 20% after feedback on four games or for presets. With eight positive games and at least 60% sharing a tag, discovery drops to 15%. Three skips among the last five feedback actions temporarily raise established profiles to 40%. Adaptive picks rotate between related interests, unfamiliar tags and repeatable wildcard choices, falling back to the available pool. This compares both the rate and the selection strategy. Run `node qa/adaptive.cjs` to test it.
