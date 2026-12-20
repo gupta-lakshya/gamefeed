@@ -8,3 +8,5 @@ qa/report.csv
 __pycache__/
 .DS_Store
 Thumbs.db
+dist/
+.vercel/
