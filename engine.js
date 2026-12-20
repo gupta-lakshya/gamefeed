@@ -1,3 +1,16 @@
+// Stable upcoming positions, independent of how many frames are loaded.
+const QUEUE_LOCK = 5;
+function bindQueueLock(onChange) {
+  const button=document.getElementById('lockNext');
+  function set(enabled){
+    button.setAttribute('aria-pressed',String(enabled));
+    button.textContent='Lock next 5 · '+(enabled?'On':'Off');
+  }
+  const size=()=>button.getAttribute('aria-pressed')==='true'?QUEUE_LOCK:0;
+  button.onclick=()=>{set(!size());onChange(button.textContent)};
+  return {size,set};
+}
+
 function model(catalog, history, prior={}) {
   const tags = g => g.tags.filter(t => !['three.js','3d','webassembly'].includes(t))
     .map(t => ({sport:'sports',explore:'exploration'}[t] || t));

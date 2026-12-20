@@ -266,6 +266,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 
 #metrics{position:fixed;z-index:55;right:12px;top:68px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 82px);overflow:auto;overscroll-behavior:contain;background:#11171ef7;color:#eff5f8;border:1px solid #ffffff25;border-radius:18px;padding:18px;box-shadow:0 18px 64px #0007;font:13px/1.45 Inter,system-ui;user-select:text;touch-action:pan-y}
 #metrics h3{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#80e6c1;margin:18px 0 8px}
+#lockNext{color:white;background:#34404b;border:0;border-radius:20px;padding:7px 12px;margin-bottom:8px;cursor:pointer}
+#lockNext[aria-pressed=true]{background:#80e6c1;color:#102a24}
+#lockNext:disabled{opacity:.55;cursor:default}
 #metrics h3:first-of-type{margin-top:0}
 #metrics h2{font-size:21px;margin:5px 0}
 #metrics p{color:#bfcad4;margin:9px 0;font-size:12px}
@@ -339,7 +342,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 <strong id="signal"></strong><progress id="strength" max="1" value="0"></progress>
 <div class="stats"><span>Frame load<b id="elapsed"></b></span><span>Visible<b id="dwell"></b></span><span>Focus events<b id="focusCount"></b></span><span>Weighted<b id="weighted"></b></span></div>
 <p>If you leave now · <strong id="decision"></strong></p>
-<h3>Up next</h3>
+<h3>Up next</h3><button type="button" id="lockNext" aria-pressed="true">Lock next 5 · On</button>
 <table><thead><tr><th>#</th><th>Game</th><th>Reason</th><th>Score</th></tr></thead><tbody id="queue"></tbody></table>
 <h3>Interest weights</h3><p id="interests"></p>
 <h3>Recent visits</h3><p id="historyNote"></p>

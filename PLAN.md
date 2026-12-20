@@ -50,7 +50,7 @@ Keep the existing frontend and local URL. Add a same-origin Node.js and TypeScri
 - Default to one live frame. Add a feature flag, immediate rollback and per-game policy. Start with all hidden iframe preloads disabled.
 - Compare **control** (on demand), **A** (preconnect to the next eligible origin) and **B** (one verified-safe hidden iframe). Test connection warming first. Skip speculative work on hidden tabs, data-saving or constrained devices, and rapid scrolling.
 - Allowlist hidden frames only after checking background audio, GPU and memory impact, unwanted network activity, creator analytics, multiplayer joins and embedding permissions. Exclude uncertain or heavy games. Never bypass embedding restrictions.
-- Lock only the next committed candidate while warming it. Re-rank later positions normally. Promote the existing iframe without reloading it, dispose of stale frames, and fall back to on-demand loading on failure. Preserve backward navigation.
+- Keep the next five positions locked. Warm at most one eligible game in the experiment. Re-rank later positions normally. Promote the existing iframe without reloading it, dispose of stale frames, and fall back to on-demand loading on failure. Preserve backward navigation.
 - Start impressions only on visible selection. Track preload start, completion, promotion, cancellation and waste separately. Measure residual wait after selection and total loading cost. Do not count speculative focus or likes.
 - **Done when** tests verify at most two mounted frames, no hidden engagement or audible background playback, safe cancellation and immediate rollback. If no game passes the safety checks, defer B.
 

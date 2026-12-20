@@ -46,15 +46,23 @@ function saveProfile() {
   try { localStorage.setItem(prefKey, JSON.stringify(profile)); } catch { storageOK=false; }
 }
 let catalog = [], frontier = -1, viewing = null;
+const lock=bindQueueLock(()=>{
+  try { localStorage.setItem('gamefeed.lockNext',String(!!lock.size())); } catch {}
+  updateQueue();
+  renderPanel();
+});
+try { lock.set(localStorage.getItem('gamefeed.lockNext')!=='false'); } catch {}
+document.getElementById('lockNext').hidden=!personal;
 function updateQueue() {
   if (!personal || frontier < 0) return;
-  const pending = cards.slice(frontier+1);
+  const start = frontier + 1 + lock.size();
+  const pending = cards.slice(start);
   const byGame = new Map(pending.map(c=>[c._game,c]));
-  const ordered = rank(catalog.filter(g=>byGame.has(g)),catalog,profile,frontier+1)
+  const ordered = rank(catalog.filter(g=>byGame.has(g)),catalog,profile,start)
     .map(g=>byGame.get(g));
   if (ordered.every((c,i)=>c===pending[i])) return;
   for (const card of ordered) FEED.appendChild(card);
-  cards.splice(frontier+1,pending.length,...ordered);
+  cards.splice(start,pending.length,...ordered);
   requestPose();
 }
 function updateHeart(card) {
@@ -156,7 +164,7 @@ function renderPanel(){
   const start=cards.findIndex(c=>c._isCurrent)+1;
   rows('queue',cards.slice(start,start+6).map((c,i)=>{
     const pos=start+i+1;
-    const why=!personal?'Original':pos<=frontier+1?'Seen order':pos%5===0?'Discovery':
+    const why=!personal?'Original':i<lock.size()?'Locked':pos<=frontier+1?'Seen order':pos%5===0?'Discovery':
       tags(c._game).filter(t=>weights.get(t)).join(', ')||'Baseline';
     return [pos,c._game.title,why,score(c._game).toFixed(2)];
   }));
@@ -198,6 +206,7 @@ async function init() {
 
   games.forEach(game => FEED.appendChild(buildCard(game)));
   cards = [...FEED.querySelectorAll('.card')];
+  frontier = 0;
   markCurrent(cards[0]);
 
   watchScroll();

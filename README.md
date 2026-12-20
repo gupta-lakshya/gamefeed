@@ -15,3 +15,7 @@ From the project root, install test dependencies with `npm ci --prefix qa`. With
 ## Recommendation playground
 
 Open http://127.0.0.1:8173/playground. Choose a persona or like Awards Racing, then expand an upcoming game to inspect its score. Toggles change diversity, repeat penalties and discovery slots in the demo only. Changing personas starts a fresh demo. Simulations use the same tag weights and visit thresholds as the main feed. Playing a game here does not record real interactions. Run `node qa/playground.cjs` for a browser smoke test.
+
+### Stable recommendations
+
+Use **Lock next 5** under Up next in the playground or the For you Dev panel. Turning it off immediately reranks eligible games. The feed remembers this setting locally. The playground has its own toggle and Reset demo restores the default. With the lock on, the next five games stay in order while scores update. The sixth upcoming slot is the first that can move. Advancing consumes one reservation and fills the open slot. A new persona or reset starts a fresh queue. These reservations are logical only. No additional games are loaded.

@@ -7,6 +7,7 @@ const personas={
   'Casual gamer':{chill:5,puzzle:4,cosy:3},
   'Explorer':{world:5,exploration:5,adventure:3}
 };
+let advances=0;
 let games,current,historyDemo,persona,seen,queue=[],previousWeights=new Map();
 const signed=n=>(n>0?'+':'')+n.toFixed(2);
 function log(message){
@@ -16,14 +17,17 @@ function log(message){
   $('log').prepend(line);
   if($('log').children.length>60)$('log').lastChild.remove();
 }
+const lock=bindQueueLock(render);
 function recommend(m){
+  const fixed=queue.slice(0,lock.size()).filter(item=>item.g!==current);
   const remaining=games.filter(g=>g!==current);
   const selected=[],prior=[current];
   const affinity=new Map(remaining.map(g=>[g,m.score(g)]));
   while(remaining.length){
-    const discovery=$('explore').checked && (selected.length+1)%5===0;
+    const pinned=fixed[selected.length];
+    const discovery=pinned ? pinned.discovery : $('explore').checked && (advances+selected.length+1)%5===0;
     let best;
-    for(const g of remaining){
+    for(const g of pinned ? [pinned.g] : remaining){
       const tags=m.tags(g);
       const novelty=$('novel').checked && seen.has(g.id)?-3:0;
       const diversity=$('diverse').checked && affinity.get(g)>0?
@@ -63,6 +67,7 @@ function render(message){
     if(value<0)fill.style.background='#c65d44';
     $('bars').append(bar);
   }
+  $('lockNote').textContent=lock.size()?'Ranking changes start at #6.':'Ranking changes start at #1.';
   $('count').textContent=queue.length+' games';
   $('list').replaceChildren();
   $('list').scrollTop=0;
@@ -73,12 +78,18 @@ function render(message){
     const [pos,title,change,total]=row.querySelector('summary').children;
     pos.textContent=i+1;
     title.textContent=g.title;
+    if(i<lock.size()){
+      row.className='locked';
+      pos.title='Locked position';
+      pos.textContent+=' •';
+    }
     if(discovery)title.append(Object.assign(document.createElement('em'),{textContent:'DISCOVERY'}));
     change.textContent=!old?(before.size?'New':'—'):delta>0?'↑ '+delta:delta<0?'↓ '+(-delta):'—';
     change.className=delta>0?'up':delta<0?'down':'';
     total.textContent=score.toFixed(2);
     const parts=m.tags(g).map(t=>t+' '+signed(m.weights.get(t)||0));
     row.querySelector('p').textContent=(old?'Rank '+old+' → '+(i+1)+'. ':'')+
+      (i<lock.size()?'Locked position. Scores still update. ':'')+
       (discovery?'Catalog pick regardless of score. ':'')+
       [...parts,'diversity '+signed(diversity),'seen '+signed(novelty)].join(' · ');
     row.querySelector('button').onclick=()=>choose(g,'Selected '+g.title);
@@ -90,6 +101,7 @@ function render(message){
   }
 }
 function choose(game,message){
+  if(queue.length && game!==current) advances++;
   current=game;
   seen.add(game.id);
   $('stage').querySelector('iframe')?.remove();
@@ -102,6 +114,8 @@ function choose(game,message){
   render(message);
 }
 function reset(name){
+  advances=0;
+  if(!persona) lock.set(true);
   persona=name;
   historyDemo={};seen=new Set();queue=[];previousWeights=new Map();
   $('log').replaceChildren();
@@ -127,8 +141,7 @@ function act(action){
     recordVisit(p,result);
     if(action==='skip'){
       const skipped=current.title;
-      const m=model(games,historyDemo,personas[persona]);
-      return choose(recommend(m)[0].g,'Skipped '+skipped);
+      return choose(queue[0].g,'Skipped '+skipped);
     }
     message=(action==='replay'?'Replay':action+'s focused')+' · '+(effective/1000).toFixed(1)+'s weighted';
   }
@@ -142,7 +155,7 @@ async function boot(){
   }
   for(const g of games)$('pick').add(new Option(g.title,g.id));
   $('pick').onchange=()=>choose(games[$('pick').selectedIndex],'Selected '+$('pick').selectedOptions[0].text);
-  $('reset').onclick=()=>reset('New user');
+  $('reset').onclick=()=>{lock.set(true);reset('New user')};
   for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>act(b.dataset.action);
   for(const input of document.querySelectorAll('input'))input.onchange=()=>render(input.parentElement.textContent.trim()+(input.checked?' on':' off'));
   $('play').onclick=()=>{

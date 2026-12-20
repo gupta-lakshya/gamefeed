@@ -13,7 +13,7 @@
 <label><input type="checkbox" id="diverse" checked> Genre diversity</label>
 <label><input type="checkbox" id="novel" checked> Prefer unseen games</label>
 <label><input type="checkbox" id="explore" checked> Explore every 5th pick</label>
-<details><summary>How scoring works</summary><p>Likes add 5 per tag. Not interested subtracts 5. A quick skip subtracts 0.35, capped at 1 per game. A focused visit earns 1 at 20 weighted seconds, up to 3. Returns add up to 2. Both time buttons simulate one visit. Replay simulates two visits if needed to demonstrate a return.</p><p>For positive scores, matching the last pick costs 4 and matching the one before it costs 2. Prior views cost 3. Exploration takes the first remaining game in catalog order. Ties keep catalog order.</p></details>
+<details><summary>How scoring works</summary><p>Likes add 5 per tag. Not interested subtracts 5. A quick skip subtracts 0.35, capped at 1 per game. A focused visit earns 1 at 20 weighted seconds, up to 3. Returns add up to 2. Both time buttons simulate one visit. Replay simulates two visits if needed to demonstrate a return.</p><p>For positive scores, matching the last pick costs 4 and matching the one before it costs 2. Prior views cost 3. Locked games keep their positions when controls change. Exploration takes the first remaining game in catalog order. Ties keep catalog order.</p></details>
 </section>
 <section class="player">
 <div class="row"><h2>Current game</h2><select id="pick" aria-label="Choose game"></select></div>
@@ -35,7 +35,7 @@
 <div id="simulate"><button data-action="30">+30 sec</button><button data-action="120">+2 min</button><button data-action="skip">Quick skip</button><button data-action="replay">Replay</button></div>
 <small>Only these controls train the demo. Quick skip also advances.</small>
 </section>
-<section class="queue"><div class="row"><h2>Up next</h2><small id="count"></small></div><p>Expand a game to inspect its score.</p>
+<section class="queue"><div class="row"><h2>Up next</h2><small id="count"></small></div><button type="button" id="lockNext" aria-pressed="true">Lock next 5 · On</button><p id="lockNote"></p>
 <div class="ranks"><small>Rank</small><small>Game</small><small>Change</small><small>Score</small></div>
 <div id="list"></div></section>
 <section class="events"><div class="row"><h2>Live event log</h2><small>Current session</small></div><div id="log" aria-live="polite"></div></section>
