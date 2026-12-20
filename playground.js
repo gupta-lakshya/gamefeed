@@ -1,0 +1,158 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const personas={
+  'New user':{},
+  'Racing enthusiast':{racing:9,driving:4},
+  'Competitive gamer':{fps:6,shooter:4,multiplayer:3},
+  'Casual gamer':{chill:5,puzzle:4,cosy:3},
+  'Explorer':{world:5,exploration:5,adventure:3}
+};
+let games,current,historyDemo,persona,seen,queue=[],previousWeights=new Map();
+const signed=n=>(n>0?'+':'')+n.toFixed(2);
+function log(message){
+  const line=document.createElement('div'),time=document.createElement('time');
+  time.textContent=new Date().toTimeString().slice(0,8);
+  line.append(time,message);
+  $('log').prepend(line);
+  if($('log').children.length>60)$('log').lastChild.remove();
+}
+function recommend(m){
+  const remaining=games.filter(g=>g!==current);
+  const selected=[],prior=[current];
+  const affinity=new Map(remaining.map(g=>[g,m.score(g)]));
+  while(remaining.length){
+    const discovery=$('explore').checked && (selected.length+1)%5===0;
+    let best;
+    for(const g of remaining){
+      const tags=m.tags(g);
+      const novelty=$('novel').checked && seen.has(g.id)?-3:0;
+      const diversity=$('diverse').checked && affinity.get(g)>0?
+        prior.slice(-2).reverse().reduce((sum,p,i)=>sum-(m.tags(p).some(t=>tags.includes(t)) ? (i===0?4:2) : 0),0):0;
+      const score=affinity.get(g)+novelty+diversity;
+      if(!best||score>best.score)best={g,score,diversity,novelty,discovery};
+      if(discovery)break;
+    }
+    selected.push(best);
+    prior.push(best.g);
+    remaining.splice(remaining.indexOf(best.g),1);
+  }
+  return selected;
+}
+function render(message){
+  const m=model(games,historyDemo,personas[persona]);
+  const before=new Map(queue.map(({g},i)=>[g.id,i+1]));
+  queue=recommend(m);
+  const changes=[];
+  for(const t of new Set([...previousWeights.keys(),...m.weights.keys()])){
+    const diff=(m.weights.get(t)||0)-(previousWeights.get(t)||0);
+    if(Math.abs(diff)>0.001)changes.push(t+' '+signed(diff));
+  }
+  previousWeights=m.weights;
+  const moved=queue.filter(({g},i)=>before.has(g.id)&&before.get(g.id)!==i+1).length;
+  log([message,...changes,moved?moved+' games moved':''].filter(Boolean).join('  ·  '));
+  $('bars').replaceChildren();
+  const weights=[...m.weights].filter(([,v])=>Math.abs(v)>0.001).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  if(!weights.length)$('bars').innerHTML='<p class="empty"><b>♡</b>Like a game to give its tags a +5 boost.</p>';
+  for(const [tag,value] of weights){
+    const bar=document.createElement('div');
+    bar.innerHTML='<div class="row"><span></span><b></b></div><div class="track"><div></div></div>';
+    bar.querySelector('span').textContent=tag;
+    bar.querySelector('b').textContent=signed(value);
+    const fill=bar.querySelector('.track div');
+    fill.style.width=Math.min(100,Math.abs(value)*10)+'%';
+    if(value<0)fill.style.background='#c65d44';
+    $('bars').append(bar);
+  }
+  $('count').textContent=queue.length+' games';
+  $('list').replaceChildren();
+  $('list').scrollTop=0;
+  queue.forEach(({g,score,diversity,novelty,discovery},i)=>{
+    const old=before.get(g.id),delta=old-i-1;
+    const row=document.createElement('details');
+    row.innerHTML='<summary class="ranks"><small></small><b></b><span></span><strong style="font:600 13px system-ui;letter-spacing:0"></strong></summary><p></p><button>Try this game →</button>';
+    const [pos,title,change,total]=row.querySelector('summary').children;
+    pos.textContent=i+1;
+    title.textContent=g.title;
+    if(discovery)title.append(Object.assign(document.createElement('em'),{textContent:'DISCOVERY'}));
+    change.textContent=!old?(before.size?'New':'—'):delta>0?'↑ '+delta:delta<0?'↓ '+(-delta):'—';
+    change.className=delta>0?'up':delta<0?'down':'';
+    total.textContent=score.toFixed(2);
+    const parts=m.tags(g).map(t=>t+' '+signed(m.weights.get(t)||0));
+    row.querySelector('p').textContent=(old?'Rank '+old+' → '+(i+1)+'. ':'')+
+      (discovery?'Catalog pick regardless of score. ':'')+
+      [...parts,'diversity '+signed(diversity),'seen '+signed(novelty)].join(' · ');
+    row.querySelector('button').onclick=()=>choose(g,'Selected '+g.title);
+    $('list').append(row);
+  });
+  const p=historyDemo[current.id]||{};
+  for(const [key,flag] of [['like',p.liked],['dislike',p.disliked]]){
+    document.querySelector('[data-action="'+key+'"]').setAttribute('aria-pressed',String(!!flag));
+  }
+}
+function choose(game,message){
+  current=game;
+  seen.add(game.id);
+  $('stage').querySelector('iframe')?.remove();
+  $('poster').hidden=false;
+  $('pick').value=game.id;
+  $('title').textContent=game.title;
+  $('site').href=game.site;
+  $('tags').textContent=game.tags.join('  /  ');
+  $('poster').style.filter='hue-rotate('+(games.indexOf(game)*37)+'deg)';
+  render(message);
+}
+function reset(name){
+  persona=name;
+  historyDemo={};seen=new Set();queue=[];previousWeights=new Map();
+  $('log').replaceChildren();
+  for(const b of $('personas').children)b.setAttribute('aria-pressed',String(b.textContent===name));
+  for(const id of ['novel','diverse','explore'])$(id).checked=true;
+  choose(games[0],name+' · Fresh demo');
+}
+function act(action){
+  const p=historyDemo[current.id]??={};
+  let message;
+  if(action==='next')return choose(queue[0].g,'Next · '+queue[0].g.title);
+  if(action==='like'||action==='dislike'){
+    const positive=action==='like';
+    const active=positive?p.liked:p.disliked;
+    p.liked=positive&&!active;
+    p.disliked=!positive&&!active;
+    message=active?'Feedback removed':positive?'Liked':'Not interested';
+  }else{
+    const duration=action==='skip'?2500:action==='replay'?16000:Number(action)*1000;
+    const effective=Math.min(5000,duration)*0.6+Math.max(0,duration-5000)*0.8;
+    const result=outcome({load:0,visible:duration,effective,focuses:1});
+    if(action==='replay'&&!p.visited)recordVisit(p,result);
+    recordVisit(p,result);
+    if(action==='skip'){
+      const skipped=current.title;
+      const m=model(games,historyDemo,personas[persona]);
+      return choose(recommend(m)[0].g,'Skipped '+skipped);
+    }
+    message=(action==='replay'?'Replay':action+'s focused')+' · '+(effective/1000).toFixed(1)+'s weighted';
+  }
+  render(message+' · '+current.title);
+}
+async function boot(){
+  games=await (await fetch('/catalog.json')).json();
+  for(const name of Object.keys(personas)){
+    const b=document.createElement('button');
+    b.textContent=name;b.onclick=()=>reset(name);$('personas').append(b);
+  }
+  for(const g of games)$('pick').add(new Option(g.title,g.id));
+  $('pick').onchange=()=>choose(games[$('pick').selectedIndex],'Selected '+$('pick').selectedOptions[0].text);
+  $('reset').onclick=()=>reset('New user');
+  for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>act(b.dataset.action);
+  for(const input of document.querySelectorAll('input'))input.onchange=()=>render(input.parentElement.textContent.trim()+(input.checked?' on':' off'));
+  $('play').onclick=()=>{
+    const frame=document.createElement('iframe');
+    frame.title=current.title;
+    frame.sandbox='allow-scripts allow-same-origin allow-pointer-lock';
+    frame.allowFullscreen=true;frame.referrerPolicy='no-referrer';frame.src=current.url;
+    $('poster').hidden=true;$('stage').append(frame);
+    log('Opened '+current.title+' · manual feedback only');
+  };
+  reset('New user');
+}
+boot().catch(e=>{log('Could not load the playground. Refresh to retry.');console.error(e)});

@@ -45,30 +45,6 @@ mode.onclick = () => {
 function saveProfile() {
   try { localStorage.setItem(prefKey, JSON.stringify(profile)); } catch { storageOK=false; }
 }
-function model(catalog, history) {
-  const tags = g => g.tags.filter(t => !['three.js','3d','webassembly'].includes(t))
-    .map(t => ({sport:'sports',explore:'exploration'}[t] || t));
-  const weights = new Map();
-  for (const game of catalog) {
-    const p = history[game.id];
-    if (!p) continue;
-    const interest = (p.liked ? 5 : 0) + Math.min(3,p.long || 0)
-      + Math.min(2,p.returns || 0) - Math.min(1,(p.skips || 0)*0.35);
-    for (const tag of tags(game)) weights.set(tag,(weights.get(tag)||0)+interest);
-  }
-  const score = g => tags(g).reduce((sum,t)=>sum+(weights.get(t)||0),0);
-  return {tags,weights,score};
-}
-function rank(pool,catalog,history,offset) {
-  const {score}=model(catalog,history);
-  const sorted = pool.slice().sort((a,b)=>score(b)-score(a));
-  // Reserve every fifth position for discovery in the original order.
-  return pool.map((_,i)=>{
-    const next = (offset+i+1)%5 === 0 ? pool.find(g=>sorted.includes(g)) : sorted[0];
-    sorted.splice(sorted.indexOf(next),1);
-    return next;
-  });
-}
 let catalog = [], frontier = -1, viewing = null;
 function updateQueue() {
   if (!personal || frontier < 0) return;
@@ -136,31 +112,17 @@ function tickView() {
 document.addEventListener('visibilitychange',tickView);
 window.addEventListener('blur',()=>setTimeout(tickView,0));
 window.addEventListener('focus',tickView);
-function outcome(v) {
-  if (!personal) return 'Original mode';
-  if (v.load===null || v.visible<1200) return 'Ignored';
-  if (v.visible<5000) return 'Quick skip';
-  if (!v.focuses) return 'No focus';
-  if (v.effective>=20000) return 'Long view';
-  if (v.effective>=10000) return 'Qualified visit';
-  return 'Short view';
-}
 function finishView() {
   const v=viewing;
   if (!v) return;
   tickView();
-  const result=outcome(v);
+  const result=outcome(v,personal);
   recent.unshift([v.game.title,result,seconds(v.load),v.focuses,seconds(v.effective)]);
   recent.length=Math.min(20,recent.length);
   viewing=null;
   if (!['Quick skip','Long view','Qualified visit'].includes(result)) return;
   const p=profile[v.game.id] ??= {};
-  if (result==='Quick skip') p.skips=(p.skips||0)+1;
-  else {
-    if (result==='Long view') p.long=(p.long||0)+1;
-    if (p.visited) p.returns=(p.returns||0)+1;
-    p.visited=true;
-  }
+  recordVisit(p,result);
   saveProfile();
 }
 window.addEventListener('pagehide',finishView);
@@ -188,7 +150,7 @@ function renderPanel(){
   put('dwell',seconds(v?.visible));
   put('weighted',seconds(v?.effective));
   put('focusCount',v?.focuses ?? 0);
-  put('decision',v ? outcome(v) : '—');
+  put('decision',v ? outcome(v,personal) : '—');
   document.getElementById('strength').value=v?.weight||0;
   const {tags,weights,score}=model(catalog,profile);
   const start=cards.findIndex(c=>c._isCurrent)+1;

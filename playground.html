@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recommendation playground · Gamefeed</title><link rel="stylesheet" href="/playground.css"></head>
+<body>
+<header><strong><i>↗</i> gamefeed</strong><a href="/">Open feed ↗</a></header>
+<main>
+<div class="row"><h1>Recommendation playground</h1><button id="reset">↺ Reset demo</button></div>
+<p>Try a persona or like a game to see the queue change. This sandbox keeps your personal feed untouched.</p>
+<nav id="personas" aria-label="Choose a demo profile"></nav>
+<div class="layout">
+<section id="profile"><h2>Interest profile</h2><small>Weight by tag</small><div id="bars"></div>
+<hr><h3>Ranking controls</h3>
+<label><input type="checkbox" id="diverse" checked> Genre diversity</label>
+<label><input type="checkbox" id="novel" checked> Prefer unseen games</label>
+<label><input type="checkbox" id="explore" checked> Explore every 5th pick</label>
+<details><summary>How scoring works</summary><p>Likes add 5 per tag. Not interested subtracts 5. A quick skip subtracts 0.35, capped at 1 per game. A focused visit earns 1 at 20 weighted seconds, up to 3. Returns add up to 2. Both time buttons simulate one visit. Replay simulates two visits if needed to demonstrate a return.</p><p>For positive scores, matching the last pick costs 4 and matching the one before it costs 2. Prior views cost 3. Exploration takes the first remaining game in catalog order. Ties keep catalog order.</p></details>
+</section>
+<section class="player">
+<div class="row"><h2>Current game</h2><select id="pick" aria-label="Choose game"></select></div>
+<div id="stage"><div id="poster">
+<svg viewBox="0 0 540 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0c3845"/><stop offset=".65" stop-color="#47c3ad"/><stop offset="1" stop-color="#142733"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h540v300H0z"/><circle cx="350" cy="125" r="72" fill="#ffe394"/>
+<path fill="#26857d" d="M0 75L60 123 104 90 230 165 274 140 358 175 490 79 540 112V300H0"/>
+<path fill="#144954" d="M0 88L85 144 140 110 264 177 355 168 448 135 470 144 540 97V300H0"/>
+<path fill="#0b2934" d="M0 155L200 182 540 159V300H0"/>
+<path fill="#487c80" d="M85 300Q400 203 254 192T323 174Q195 182 300 192T443 300"/>
+<path stroke="#ffda79" fill="none" stroke-width="3" stroke-dasharray="14 9" d="M252 300Q405 213 275 192"/>
+</svg>
+<button id="play">▶ &nbsp; Play here</button>
+</div></div>
+<div class="row"><h2 id="title"></h2><a id="site" target="_blank" rel="noreferrer">Visit site ↗</a></div><p id="tags"></p>
+<div id="actions"><button data-action="like">♡ Like</button><button data-action="dislike">Not interested</button><button data-action="next" class="dark">Next →</button></div>
+<h3>Simulate a visit</h3>
+<div id="simulate"><button data-action="30">+30 sec</button><button data-action="120">+2 min</button><button data-action="skip">Quick skip</button><button data-action="replay">Replay</button></div>
+<small>Only these controls train the demo. Quick skip also advances.</small>
+</section>
+<section class="queue"><div class="row"><h2>Up next</h2><small id="count"></small></div><p>Expand a game to inspect its score.</p>
+<div class="ranks"><small>Rank</small><small>Game</small><small>Change</small><small>Score</small></div>
+<div id="list"></div></section>
+<section class="events"><div class="row"><h2>Live event log</h2><small>Current session</small></div><div id="log" aria-live="polite"></div></section>
+</div></main>
+<script src="/engine.js"></script><script src="/playground.js"></script></body></html>

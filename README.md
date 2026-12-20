@@ -11,3 +11,7 @@ Use **For you** to personalize upcoming games, **Original** for the captured ord
 ## Tests
 
 From the project root, install test dependencies with `npm ci --prefix qa`. With Chrome installed and the server running, run `node qa/recommend.cjs` and `node qa/confidence.cjs`. These tests isolate external requests. The separate `node qa/check.cjs` audit loads live external sites and can use significant bandwidth. Generated audit results stay local.
+
+## Recommendation playground
+
+Open http://127.0.0.1:8173/playground. Choose a persona or like Awards Racing, then expand an upcoming game to inspect its score. Toggles change diversity, repeat penalties and discovery slots in the demo only. Changing personas starts a fresh demo. Simulations use the same tag weights and visit thresholds as the main feed. Playing a game here does not record real interactions. Run `node qa/playground.cjs` for a browser smoke test.
