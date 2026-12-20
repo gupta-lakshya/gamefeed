@@ -40,6 +40,7 @@ mode.textContent = personal ? 'For you' : 'Original';
 mode.onclick = () => {
   try { localStorage.setItem('gamefeed.mode', personal ? 'original' : 'personal'); }
   catch { return; }
+  try { if(!panel.hidden)sessionStorage.setItem('gamefeed.reopenDev','1'); } catch {}
   location.reload();
 };
 function saveProfile() {
@@ -69,7 +70,10 @@ for(const key of Object.keys(options)){
   };
 }
 input('adaptive').disabled=!options.explore;
-input('rankingControls').hidden=!personal;
+for(const [id,selected] of [['choosePersonal',personal],['chooseOriginal',!personal]]){
+  input(id).setAttribute('aria-pressed',String(selected));
+  input(id).onclick=()=>{if(!selected)mode.click()};
+}
 input('originalNote').hidden=personal;
 function remember(action){
   recentSignals.push(action);
@@ -267,6 +271,12 @@ async function init() {
   watchScroll();
   wirePager();
   wireWrap();
+  try {
+    if(sessionStorage.getItem('gamefeed.reopenDev')==='1'){
+      sessionStorage.removeItem('gamefeed.reopenDev');
+      if(panel.hidden)toggle.click();
+    }
+  } catch {}
 }
 
 /* ── One card ─────────────────────────────────────────────────────────────── */

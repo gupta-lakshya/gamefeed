@@ -282,6 +282,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 #metrics tr>:last-child{text-align:right;color:#80e6c1}
 @media(min-width:600px){#metrics{right:90px}} @media(max-width:420px){#prefs{right:6px;padding:0 4px}#prefs button{padding:8px 5px}}
 
+#feedModes{display:flex;background:#26313b;border-radius:10px;padding:3px;margin:8px 0}
+#feedModes button{flex:1;border:0;border-radius:8px;padding:8px;background:transparent;color:white;font:600 13px system-ui;cursor:pointer}
+#feedModes button[aria-pressed=true]{color:#0a3026;background:#80e6c1}
+#metrics #modeHint{margin-bottom:12px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
 .choices label{cursor:pointer;font-size:12px}
 .choices input{accent-color:#80e6c1;vertical-align:middle}
@@ -356,7 +360,12 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 <div class="stats"><span>Frame load<b id="elapsed"></b></span><span>Visible<b id="dwell"></b></span><span>Focus events<b id="focusCount"></b></span><span>Weighted<b id="weighted"></b></span></div>
 <p>If you leave now · <strong id="decision"></strong></p>
 <h3>Up next</h3>
-<p id="originalNote">Switch to For you at the top to enable live ranking.</p>
+<div id="feedModes" role="group" aria-label="Feed mode">
+  <button type="button" id="chooseOriginal">Original</button>
+  <button type="button" id="choosePersonal">For you</button>
+</div>
+<p id="originalNote">Original keeps the catalog order. Set your options below, then select For you to apply them.</p>
+<p id="modeHint">Switching modes reloads the feed.</p>
 <div id="rankingControls">
 <div class="choices">
 <label><input type="checkbox" id="diverse"> Genre diversity</label>
@@ -378,4 +387,3 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 <script src="/app.js"></script>
 </body>
 </html>
-
