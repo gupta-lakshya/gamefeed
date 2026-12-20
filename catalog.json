@@ -1,0 +1,1750 @@
+[
+  {
+    "id": "awardsracing",
+    "title": "Awards Racing",
+    "creator": "awards.racing",
+    "url": "https://awards.racing/",
+    "site": "https://awards.racing/",
+    "blurb": "Customise a car and race through parody award shows.",
+    "tags": [
+      "racing",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0d1622",
+      "#4a87c9"
+    ]
+  },
+  {
+    "id": "godawful",
+    "title": "Godawful",
+    "creator": "godawful",
+    "url": "https://godawful.vercel.app/",
+    "site": "https://godawful.vercel.app/",
+    "blurb": "A cute little town, and the petty almighty god who ruins its day.",
+    "tags": [
+      "sandbox",
+      "three.js"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#2a1c08",
+      "#d9a441"
+    ]
+  },
+  {
+    "id": "sunsetcity",
+    "title": "Sunset City: The Dark Tower",
+    "creator": "didof.dev",
+    "url": "https://sunset-city.didof.dev/?ref=vibejam",
+    "site": "https://sunset-city.didof.dev/",
+    "blurb": "A procedurally built port city: climb rooftops, parkour alleys and sneak past guards.",
+    "tags": [
+      "parkour",
+      "stealth",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#2a1420",
+      "#ffb07a"
+    ]
+  },
+  {
+    "id": "foldwater",
+    "title": "FOLDWATER",
+    "creator": "@canadiangamer123",
+    "url": "https://www.astrocade.com/s/VO7lbeKFof",
+    "site": "https://www.astrocade.com/s/VO7lbeKFof",
+    "blurb": "Race toy boats down a chain of waterfalls and across a lake of pink flowers to the finish under an old stone bridge.",
+    "tags": [
+      "racing",
+      "boats",
+      "astrocade"
+    ],
+    "controls": [
+      "keyboard",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0c1a24",
+      "#f29ac0"
+    ]
+  },
+  {
+    "id": "dirtline",
+    "title": "Dirt Line",
+    "creator": "dirtline",
+    "url": "https://dirtline.pages.dev/",
+    "site": "https://dirtline.pages.dev/",
+    "blurb": "Rally, in the dirt.",
+    "tags": [
+      "racing",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0b1330",
+      "#2f6df0"
+    ]
+  },
+  {
+    "id": "dronesim",
+    "title": "DroneSim",
+    "creator": "@levelsio",
+    "url": "https://dronesim.com/?ref=vibejam",
+    "site": "https://dronesim.com/",
+    "blurb": "Multiplayer FPV drone combat: fly first-person and fight other pilots.",
+    "tags": [
+      "multiplayer",
+      "drones",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0a0a0a",
+      "#e8e8e8"
+    ]
+  },
+  {
+    "id": "trust",
+    "title": "The Evolution of Trust",
+    "creator": "Nicky Case",
+    "url": "https://ncase.me/trust/",
+    "site": "https://ncase.me/trust/",
+    "blurb": "An interactive guide to the game theory of why and how we trust each other. Twenty minutes, and it changes how you read the news.",
+    "tags": [
+      "game theory",
+      "interactive"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "CC0 (public domain)",
+    "permission": "open-source",
+    "category": "education",
+    "label": "Educational game",
+    "tint": [
+      "#0b1330",
+      "#2f6df0"
+    ]
+  },
+  {
+    "id": "surfd",
+    "title": "CS Surf",
+    "creator": "surfd.net",
+    "url": "https://surfd.net/",
+    "site": "https://surfd.net/",
+    "blurb": "Counter-Strike surf in the browser: slide down ramps, chain the speed, chase the leaderboard. Joins a live server.",
+    "tags": [
+      "surf",
+      "multiplayer",
+      "movement"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0b1620",
+      "#5fc8f0"
+    ]
+  },
+  {
+    "id": "retrogames",
+    "title": "RetroGames",
+    "creator": "retrogames.cc",
+    "url": "https://www.retrogames.cc/",
+    "site": "https://www.retrogames.cc/",
+    "blurb": "NES, SNES, Game Boy, Genesis and arcade classics, played in the browser.",
+    "tags": [
+      "retro",
+      "emulator"
+    ],
+    "controls": [
+      "keyboard"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Games",
+    "tint": [
+      "#2b0d16",
+      "#e0577f"
+    ]
+  },
+  {
+    "id": "betrayal",
+    "title": "Betrayal.io",
+    "creator": "betrayal.io",
+    "url": "https://betrayal.io/",
+    "site": "https://betrayal.io/",
+    "blurb": "Online mystery for 6 to 12 players: do your tasks as crew, or secretly be the betrayer.",
+    "tags": [
+      "multiplayer",
+      "mystery",
+      "social"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "free to play",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#2a1a12",
+      "#ffd9a8"
+    ]
+  },
+  {
+    "id": "halflife",
+    "title": "Half-Life",
+    "creator": "pixelsuft",
+    "url": "https://pixelsuft.github.io/hl/",
+    "site": "https://github.com/pixelsuft",
+    "blurb": "Xash3D, the open Half-Life engine, rebuilt for the browser. Pick the memory size and start.",
+    "tags": [
+      "fps",
+      "classic",
+      "webassembly"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#1a1208",
+      "#f0a020"
+    ]
+  },
+  {
+    "id": "starshipdogfight",
+    "title": "Starship Dogfight Arena",
+    "creator": "starshipdogfight.netlify.app",
+    "url": "https://starshipdogfight.netlify.app/",
+    "site": "https://starshipdogfight.netlify.app/",
+    "blurb": "Arcade space dogfights: steer with WASD and the mouse, boost with Shift, outgun the other ships.",
+    "tags": [
+      "shooter",
+      "space",
+      "arcade"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#050a1a",
+      "#7fd8ff"
+    ]
+  },
+  {
+    "id": "claudeoftanks",
+    "title": "Claude of Tanks",
+    "creator": "Kevin Liu",
+    "url": "https://cot.kevinliu.studio/",
+    "site": "https://cot.kevinliu.studio/",
+    "blurb": "192 tanks and 31 battlefields, against bots or other people.",
+    "tags": [
+      "tanks",
+      "multiplayer",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0d1a1e",
+      "#3fa3a8"
+    ]
+  },
+  {
+    "id": "monolithwilds",
+    "title": "Monolith Wilds",
+    "creator": "monolithwilds",
+    "url": "https://monolithwilds.vercel.app",
+    "site": "https://monolithwilds.vercel.app",
+    "blurb": "An explorable world of impossible architecture. No goals and no combat, only discovery.",
+    "tags": [
+      "world",
+      "explore",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "education",
+    "tint": [
+      "#2a1c08",
+      "#d9a441"
+    ]
+  },
+  {
+    "id": "sixrings",
+    "title": "Iso 3D: 1v1 Basketball",
+    "creator": "databallr",
+    "url": "https://databallr.com/sixrings/iso/v3/",
+    "site": "https://databallr.com/sixrings/iso/v3/",
+    "blurb": "Half-court 1v1 in 3D under the lights. Cross, step back, rise up; climb the CPU ladder.",
+    "tags": [
+      "sport",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0e1f14",
+      "#57a878"
+    ]
+  },
+  {
+    "id": "loficities",
+    "title": "Lofi Cities",
+    "creator": "loficities.com",
+    "url": "https://loficities.com/",
+    "site": "https://loficities.com/",
+    "blurb": "Endless lofi beats composed live in your browser, over pixel-art nights in Paris, Tokyo, New York and more.",
+    "tags": [
+      "chill",
+      "music",
+      "pixel art"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#07081a",
+      "#9fa8ff"
+    ]
+  },
+  {
+    "id": "silentviper",
+    "title": "Silent Viper",
+    "creator": "Gimu Games",
+    "url": "https://gimugames.com/g/silent-viper/",
+    "site": "https://gimugames.com/g/silent-viper/",
+    "blurb": "Read the drop and the lead, and take the one shot out of a crowd.",
+    "tags": [
+      "sniper",
+      "puzzle"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0b1330",
+      "#2f6df0"
+    ]
+  },
+  {
+    "id": "iskra404",
+    "title": "404",
+    "creator": "Iskra Graphics",
+    "url": "https://iskra.graphics/404",
+    "site": "https://iskra.graphics/404",
+    "blurb": "A 404 page worth getting lost on.",
+    "tags": [
+      "toy",
+      "experiment"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0d1a1e",
+      "#3fa3a8"
+    ]
+  },
+  {
+    "id": "combatlab",
+    "title": "Halo: Combat Lab",
+    "creator": "Mitchell Hynes",
+    "url": "https://mitchellhynes.com/combat-lab/",
+    "site": "https://mitchellhynes.com/combat-lab/",
+    "blurb": "Halo: Combat Evolved running in the browser. Bring your own disc: it plays from your copy's game files.",
+    "tags": [
+      "fps",
+      "classic",
+      "sci-fi"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0a1418",
+      "#7ad0c8"
+    ]
+  },
+  {
+    "id": "emberazure",
+    "title": "Ember & Azure: The Verdant Vault",
+    "creator": "ember-azure-temple.vercel.app",
+    "url": "https://ember-azure-temple.vercel.app/",
+    "site": "https://ember-azure-temple.vercel.app/",
+    "blurb": "Fire and water roll through a forest temple together. Couch co-op for one or two players: reach the matching doors as a team.",
+    "tags": [
+      "co-op",
+      "platformer",
+      "puzzle"
+    ],
+    "controls": [
+      "keyboard",
+      "gamepad"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0d1a12",
+      "#e8a24a"
+    ]
+  },
+  {
+    "id": "diablo",
+    "title": "Diablo",
+    "creator": "JohnImril",
+    "url": "https://johnimril.github.io/diablo_web/",
+    "site": "https://github.com/JohnImril/diablo_web",
+    "blurb": "The 1996 dungeon crawler in a browser tab. Plays the free shareware demo; the full game needs your own copy's game file.",
+    "tags": [
+      "rpg",
+      "classic",
+      "dungeon"
+    ],
+    "controls": [
+      "mouse",
+      "keyboard"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#1a0a08",
+      "#e04a2a"
+    ]
+  },
+  {
+    "id": "ripcore",
+    "title": "RIPCORE",
+    "creator": "ripcore.netlify.app",
+    "url": "https://ripcore.netlify.app/",
+    "site": "https://ripcore.netlify.app/",
+    "blurb": "Spinning-top arena battler: pull back, rip, and knock the other tops out of the ring.",
+    "tags": [
+      "arena",
+      "physics",
+      "battle"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#12081f",
+      "#ff9a3c"
+    ]
+  },
+  {
+    "id": "gameconsole",
+    "title": "Game Console",
+    "creator": "Maria Showalter",
+    "url": "https://mariashowalter.com/game-console/",
+    "site": "https://x.com/AreadneMaria/status/2128962884310872392",
+    "blurb": "A tiny, cute handheld console you can pick up and play with, right in the page.",
+    "tags": [
+      "toy",
+      "cute",
+      "3d"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#1a1220",
+      "#f2a7c8"
+    ]
+  },
+  {
+    "id": "doodledistrict",
+    "title": "Doodle District",
+    "creator": "doodleshooter",
+    "url": "https://doodleshooter.vercel.app/",
+    "site": "https://doodleshooter.vercel.app/",
+    "blurb": "A shooter drawn in biro.",
+    "tags": [
+      "shooter",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#2a1c08",
+      "#d9a441"
+    ]
+  },
+  {
+    "id": "punchclock",
+    "title": "Punch Clock",
+    "creator": "punch-clock-game",
+    "url": "https://punch-clock-game.vercel.app/",
+    "site": "https://punch-clock-game.vercel.app/",
+    "blurb": "A corporate boxing game. Clock in, and settle it in the ring.",
+    "tags": [
+      "fighting",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241a06",
+      "#d8a02c"
+    ]
+  },
+  {
+    "id": "hexgl",
+    "title": "HexGL",
+    "creator": "Thibaut Despoulain",
+    "url": "https://hexgl.bkcore.com/play/",
+    "site": "https://hexgl.bkcore.com",
+    "blurb": "A futuristic WipEout-style racer, and one of the first three.js games that made people realise the browser could do this.",
+    "tags": [
+      "racing",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard"
+    ],
+    "license": "MIT, open source",
+    "permission": "open-source",
+    "tint": [
+      "#0b1330",
+      "#2f6df0"
+    ],
+    "category": "game"
+  },
+  {
+    "id": "gridland",
+    "title": "Gridland",
+    "creator": "Doublespeak Games",
+    "url": "https://gridland.doublespeakgames.com",
+    "site": "https://doublespeakgames.com",
+    "blurb": "Match-three by day, survive by night. A tiny loop that turns out to be much deeper than it first lets on.",
+    "tags": [
+      "puzzle",
+      "match-3"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "free to play",
+    "permission": "granted",
+    "tint": [
+      "#260f0c",
+      "#c2503f"
+    ],
+    "category": "game"
+  },
+  {
+    "id": "ecoguardian",
+    "title": "ECO Guardian",
+    "creator": "eco-guardian-delta.vercel.app",
+    "url": "https://eco-guardian-delta.vercel.app/?ref=vibejam",
+    "site": "https://eco-guardian-delta.vercel.app/",
+    "blurb": "A 2.5D survival RPG about saving nature: evolve your weapons and answer sustainability quizzes.",
+    "tags": [
+      "rpg",
+      "survival",
+      "pixel art"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#10241a",
+      "#9be89b"
+    ]
+  },
+  {
+    "id": "nodecontrol",
+    "title": "Node Control",
+    "creator": "nodecontrol.gg",
+    "url": "https://nodecontrol.gg/?ref=vibejam",
+    "site": "https://nodecontrol.gg/",
+    "blurb": "Competitive .io territory game inside a neural network: spread your nodes, cut off rivals.",
+    "tags": [
+      "multiplayer",
+      "strategy",
+      "io"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#050b1a",
+      "#5ad8ff"
+    ]
+  },
+  {
+    "id": "vibebasketball",
+    "title": "Vibe Basketball",
+    "creator": "Bubu Studio",
+    "url": "https://bubucn.com/en/ai-model-evals/vibe-basketball",
+    "site": "https://bubucn.com/en/ai-model-evals/vibe-basketball",
+    "blurb": "Night-street basketball: 1v1, or a four-shooter three-point contest for up to four people on one keyboard.",
+    "tags": [
+      "sport",
+      "local-multiplayer",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0b1330",
+      "#2f6df0"
+    ]
+  },
+  {
+    "id": "keikoku",
+    "title": "Keikoku Camp",
+    "creator": "keikoku-camp",
+    "url": "https://keikoku-camp.vercel.app/",
+    "site": "https://keikoku-camp.vercel.app/",
+    "blurb": "Pitch camp in a river valley and let the evening happen.",
+    "tags": [
+      "chill",
+      "sim",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241407",
+      "#e8893f"
+    ]
+  },
+  {
+    "id": "slimeescape",
+    "title": "Slime Escape",
+    "creator": "slimeescape.com",
+    "url": "https://slimeescape.com/portal?ref=vibejam",
+    "site": "https://slimeescape.com/",
+    "blurb": "Survive ten waves as a slime: pick up weapons, shoot and dodge your way out.",
+    "tags": [
+      "arcade",
+      "shooter",
+      "waves"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#e9e9ec",
+      "#8a5cff"
+    ]
+  },
+  {
+    "id": "mochismash",
+    "title": "Mochi Smash",
+    "creator": "Sarthak Navalekar",
+    "url": "https://feralui.dev/mochi-smash/",
+    "site": "https://feralui.dev/mochi-smash/",
+    "blurb": "Cute 3D badminton: time your swings, jump-smash and dive. Play a bot, or a friend online.",
+    "tags": [
+      "sports",
+      "3d",
+      "multiplayer"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#2a1f1c",
+      "#f6c7b6"
+    ]
+  },
+  {
+    "id": "oldgames",
+    "title": "Old Games Download",
+    "creator": "oldgamesdownload.com",
+    "url": "https://oldgamesdownload.com/",
+    "site": "https://oldgamesdownload.com/",
+    "blurb": "An archive of old PC and console games, with screenshots and downloads.",
+    "tags": [
+      "archive",
+      "retro"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game downloads",
+    "tint": [
+      "#241a06",
+      "#d8a02c"
+    ]
+  },
+  {
+    "id": "regolith",
+    "title": "Regolith",
+    "creator": "winchxyz",
+    "url": "https://winchxyz.github.io/moon-rover/",
+    "site": "https://winchxyz.github.io/moon-rover/",
+    "blurb": "A lunar rover survey: one-sixth gravity, deformable regolith, ground-penetrating radar, and something under the basin floor.",
+    "tags": [
+      "sim",
+      "space",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241407",
+      "#e8893f"
+    ]
+  },
+  {
+    "id": "voxelmusou",
+    "title": "Voxel Musou",
+    "creator": "voxel-musou",
+    "url": "https://voxel-musou.vercel.app/",
+    "site": "https://voxel-musou.vercel.app/",
+    "blurb": "Zhao Yun against an army, in voxels. One against a thousand, as the genre demands.",
+    "tags": [
+      "action",
+      "voxel"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241407",
+      "#e8893f"
+    ]
+  },
+  {
+    "id": "claybound",
+    "title": "Claybound",
+    "creator": "claybound",
+    "url": "https://claybound-56949.web.app",
+    "site": "https://claybound-56949.web.app",
+    "blurb": "A platformer made of modelling clay: shape soft clay into ramps and bridges to make your own way.",
+    "tags": [
+      "platformer",
+      "puzzle"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0d1622",
+      "#4a87c9"
+    ]
+  },
+  {
+    "id": "pes6",
+    "title": "PES 6",
+    "creator": "OptiProject",
+    "url": "https://pes6.optijuegos.net/",
+    "site": "https://pes6.optijuegos.net/",
+    "blurb": "Pro Evolution Soccer 6, the 2006 football favourite, playable in the browser. The page shows normal Google ads.",
+    "tags": [
+      "football",
+      "sports",
+      "classic"
+    ],
+    "controls": [
+      "keyboard",
+      "gamepad"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#08180c",
+      "#6ad878"
+    ]
+  },
+  {
+    "id": "stormrace",
+    "title": "Storm Race",
+    "creator": "Tsuchiya Workshop",
+    "url": "https://storm-race.vercel.app/",
+    "site": "https://storm-race.vercel.app/",
+    "blurb": "Race the weather.",
+    "tags": [
+      "racing",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0d1a1e",
+      "#3fa3a8"
+    ]
+  },
+  {
+    "id": "wokhei",
+    "title": "Wok Hei",
+    "creator": "wokheigame",
+    "url": "https://wokheigame.com/",
+    "site": "https://wokheigame.com/",
+    "blurb": "The breath of the wok: heat, timing and the toss.",
+    "tags": [
+      "cooking",
+      "arcade"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0d1622",
+      "#4a87c9"
+    ]
+  },
+  {
+    "id": "blackhole",
+    "title": "Black Hole Lensing Lab",
+    "creator": "voxyz",
+    "url": "https://blackhole.voxyz.ai",
+    "site": "https://blackhole.voxyz.ai",
+    "blurb": "Mass bends light. Drag the black hole onto the axis and watch the galaxy behind it stretch into arcs, then close into a ring.",
+    "tags": [
+      "physics",
+      "space",
+      "three.js"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "education",
+    "tint": [
+      "#0d1622",
+      "#4a87c9"
+    ]
+  },
+  {
+    "id": "simpsonshitrun",
+    "title": "The Simpsons: Hit & Run",
+    "creator": "cjoseph",
+    "url": "https://shar-wasm.cjoseph.workers.dev/?skipmovie",
+    "site": "https://shar-wasm.cjoseph.workers.dev/",
+    "blurb": "Drive around Springfield in the 2003 classic, ported to WebAssembly. Press Play to start.",
+    "tags": [
+      "driving",
+      "classic",
+      "webassembly"
+    ],
+    "controls": [
+      "keyboard",
+      "gamepad"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#1a1a08",
+      "#ffd84a"
+    ]
+  },
+  {
+    "id": "valley",
+    "title": "Sakura River Valley",
+    "creator": "Meng To",
+    "url": "https://valley.mengto.here.now",
+    "site": "https://valley.mengto.here.now",
+    "blurb": "A real-time river valley in feudal East Asia, held at golden hour. Less a game than a place to stand still in.",
+    "tags": [
+      "scene",
+      "chill",
+      "three.js"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#2a1220",
+      "#d4739a"
+    ]
+  },
+  {
+    "id": "butcherbench",
+    "title": "Butcher Bench",
+    "creator": "Token Gremlin",
+    "url": "https://butcherbench.tokengremlin.chatgpt.site",
+    "site": "https://butcherbench.tokengremlin.chatgpt.site",
+    "blurb": "Slice, tenderise and arrange cuts on a 3D workbench. Real-time cutting and startlingly lifelike materials.",
+    "tags": [
+      "sandbox",
+      "physics",
+      "three.js"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#24100e",
+      "#b8523f"
+    ]
+  },
+  {
+    "id": "gulmohar",
+    "title": "Gulmohar Local",
+    "creator": "Gulmohar Local",
+    "url": "https://gulmohar-local.pages.dev",
+    "site": "https://gulmohar-local.pages.dev",
+    "blurb": "Mumbai and Bengaluru as two small planets you can walk around, each with its train line running along the equator.",
+    "tags": [
+      "world",
+      "explore",
+      "india"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#26100c",
+      "#e8562f"
+    ]
+  },
+  {
+    "id": "kingsgambit",
+    "title": "King’s Gambit",
+    "creator": "rork",
+    "url": "https://medieval-3d-chess.rork.app/",
+    "site": "https://medieval-3d-chess.rork.app/",
+    "blurb": "Chess in a torch-lit castle hall, against the computer or a friend.",
+    "tags": [
+      "chess",
+      "board"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241a06",
+      "#d8a02c"
+    ]
+  },
+  {
+    "id": "starblast",
+    "title": "Starblast.io",
+    "creator": "Neuronality",
+    "url": "https://starblast.io/",
+    "site": "https://starblast.io/",
+    "blurb": "Multiplayer space shooter: blast asteroids for crystals and upgrade your ship before someone gets you.",
+    "tags": [
+      "multiplayer",
+      "space",
+      "shooter"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "free to play",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#02060f",
+      "#6fe3ff"
+    ]
+  },
+  {
+    "id": "memefighters",
+    "title": "Meme Fighters",
+    "creator": "Memelord",
+    "url": "https://fight.memelord.com",
+    "site": "https://memelord.com",
+    "blurb": "Twenty internet legends, twelve cursed arenas, and a CPU with no grass to touch.",
+    "tags": [
+      "fighting",
+      "arcade"
+    ],
+    "controls": [
+      "keyboard",
+      "touch"
+    ],
+    "license": "free to play",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#25101f",
+      "#c9457e"
+    ]
+  },
+  {
+    "id": "somethingbig",
+    "title": "New York",
+    "creator": "Something Big",
+    "url": "https://somethingbig.ai/world/",
+    "site": "https://somethingbig.ai",
+    "blurb": "A city you can wander, built to be walked rather than won.",
+    "tags": [
+      "world",
+      "explore"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#201a12",
+      "#c89a52"
+    ]
+  },
+  {
+    "id": "smallworld",
+    "title": "Small World",
+    "creator": "Dominik Martn",
+    "url": "https://small-world.dominikmartn.workers.dev",
+    "site": "https://small-world.dominikmartn.workers.dev",
+    "blurb": "A tiny world to turn over in your hands.",
+    "tags": [
+      "toy",
+      "sandbox"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#12202e",
+      "#5a93c8"
+    ]
+  },
+  {
+    "id": "celadon",
+    "title": "Celadon",
+    "creator": "winchxyz",
+    "url": "https://winchxyz.github.io/celadon/",
+    "site": "https://winchxyz.github.io/celadon/",
+    "blurb": "A pottery game. Throw, trim, glaze and fire, in the ninth winter of the Long Ash.",
+    "tags": [
+      "craft",
+      "chill",
+      "three.js"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0d1622",
+      "#4a87c9"
+    ]
+  },
+  {
+    "id": "dust2a",
+    "title": "Dust2 A",
+    "creator": "StarKnight",
+    "url": "https://starknightt.github.io/counter-strike-in-browser/",
+    "site": "https://starknightt.github.io/counter-strike-in-browser/",
+    "blurb": "Dust2, in a browser tab.",
+    "tags": [
+      "shooter",
+      "fps"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#0d1a1e",
+      "#3fa3a8"
+    ]
+  },
+  {
+    "id": "rivervoyage",
+    "title": "River Voyage",
+    "creator": "Meng To",
+    "url": "https://ship.mengto.here.now/",
+    "site": "https://ship.mengto.here.now/",
+    "blurb": "A cinematic voyage through a misty river valley. Drag to look, scroll to move closer.",
+    "tags": [
+      "scene",
+      "chill",
+      "three.js"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#2a1c08",
+      "#d9a441"
+    ]
+  },
+  {
+    "id": "webxash",
+    "title": "Half-Life / Counter-Strike 1.6",
+    "creator": "x8bitrain",
+    "url": "https://x8bitrain.github.io/webXash/",
+    "site": "https://github.com/x8bitrain/webXash",
+    "blurb": "Choose Half-Life or Counter-Strike from a little Steam-era menu, then play it in the tab.",
+    "tags": [
+      "fps",
+      "classic",
+      "webassembly"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#14110a",
+      "#e8a030"
+    ]
+  },
+  {
+    "id": "aldervalley",
+    "title": "Alder Valley Rail Atelier",
+    "creator": "nickfromlater",
+    "url": "https://alder-valley-rail-atelier.nickfromlater.chatgpt.site/",
+    "site": "https://alder-valley-rail-atelier.nickfromlater.chatgpt.site/",
+    "blurb": "A model railway you can lay, run and fuss over.",
+    "tags": [
+      "toy",
+      "sim",
+      "three.js"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241a06",
+      "#d8a02c"
+    ]
+  },
+  {
+    "id": "gunfight",
+    "title": "Gunfight",
+    "creator": "leslie06",
+    "url": "https://leslie06.github.io/gun-fight/",
+    "site": "https://leslie06.github.io/gun-fight/",
+    "blurb": "A first-person shooter built in three.js.",
+    "tags": [
+      "shooter",
+      "fps",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241407",
+      "#e8893f"
+    ]
+  },
+  {
+    "id": "kfchess",
+    "title": "Kung Fu Chess",
+    "creator": "kfchess.com",
+    "url": "https://kfchess.com/",
+    "site": "https://kfchess.com/",
+    "blurb": "Chess without turns: both players move at once, and every piece has a cooldown.",
+    "tags": [
+      "chess",
+      "multiplayer"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#07211c",
+      "#35c99b"
+    ]
+  },
+  {
+    "id": "snookerarena",
+    "title": "Championship Snooker Arena",
+    "creator": "snookerarena.netlify.app",
+    "url": "https://snookerarena.netlify.app/",
+    "site": "https://snookerarena.netlify.app/",
+    "blurb": "Proper 3D pool: pull back, pick your power, add spin and clear the 9-ball rack.",
+    "tags": [
+      "sport",
+      "pool",
+      "3d"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0a0c0b",
+      "#d8b465"
+    ]
+  },
+  {
+    "id": "surviv",
+    "title": "surviv.io",
+    "creator": "surviv.io",
+    "url": "https://surviv.io/",
+    "site": "https://surviv.io/",
+    "blurb": "The 2D battle royale: drop in, loot guns, and be the last one standing. Solo, duo or squad on live servers.",
+    "tags": [
+      "battle royale",
+      "multiplayer",
+      "shooter"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#1a2410",
+      "#9ed05a"
+    ]
+  },
+  {
+    "id": "fullsend",
+    "title": "FULL SEND",
+    "creator": "fullsend.game",
+    "url": "https://fullsend.game/play/melbourne?class=newbie",
+    "site": "https://fullsend.game/",
+    "blurb": "Top-down racing: time trials, multiplayer races and a global leaderboard.",
+    "tags": [
+      "racing",
+      "multiplayer",
+      "2d"
+    ],
+    "controls": [
+      "keyboard"
+    ],
+    "license": "unstated",
+    "permission": "pending",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0b0b0b",
+      "#ff4d4d"
+    ]
+  },
+  {
+    "id": "hcemobile",
+    "title": "Halo CE Mobile",
+    "creator": "hcemobile.com",
+    "url": "https://hcemobile.com/",
+    "site": "https://hcemobile.com/",
+    "blurb": "Halo: Combat Evolved made for phones and the web, with touch controls.",
+    "tags": [
+      "fps",
+      "classic",
+      "sci-fi"
+    ],
+    "controls": [
+      "touch",
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "tint": [
+      "#0a1220",
+      "#6ab8e8"
+    ]
+  },
+  {
+    "id": "aimuseum",
+    "title": "Model Museum",
+    "creator": "Sael",
+    "url": "https://sael.net/ai-museum/",
+    "site": "https://sael.net",
+    "blurb": "Seven rooms of an interactive museum of AI, from the Transformer and GPT-2 through to today.",
+    "tags": [
+      "museum",
+      "ai",
+      "three.js"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "education",
+    "tint": [
+      "#101a24",
+      "#4a9fd0"
+    ]
+  },
+  {
+    "id": "attackagi",
+    "title": "Attack AGI",
+    "creator": "Lucas Bai",
+    "url": "https://attackagi.lucasbai.com/",
+    "site": "https://attackagi.lucasbai.com/",
+    "blurb": "A fast horde shooter. Survive the waves, unplug the machine.",
+    "tags": [
+      "shooter",
+      "arcade"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "tint": [
+      "#241a06",
+      "#d8a02c"
+    ]
+  },
+  {
+    "id": "icare",
+    "title": "Icare",
+    "creator": "icare-game.world",
+    "url": "https://www.icare-game.world/",
+    "site": "https://www.icare-game.world/",
+    "blurb": "Play Icarus in a cinematic 3D dreamworld: talk to dreamers, collect artifacts and win back your lost feathers.",
+    "tags": [
+      "story",
+      "adventure",
+      "3d"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#1c1612",
+      "#f2c572"
+    ]
+  },
+  {
+    "id": "capybaradelivery",
+    "title": "Capybara Delivery",
+    "creator": "leocoout",
+    "url": "https://capybara-vibejam26.leocoout.dev/",
+    "site": "https://capybara-vibejam26.leocoout.dev/",
+    "blurb": "Deliver fruit by scooter across a city run by capybaras, with other players riding the same streets.",
+    "tags": [
+      "multiplayer",
+      "driving",
+      "three.js"
+    ],
+    "controls": [
+      "keyboard"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#14201a",
+      "#8fd19e"
+    ]
+  },
+  {
+    "id": "messenger",
+    "title": "Messenger",
+    "creator": "abeto.co",
+    "url": "https://messenger.abeto.co/",
+    "site": "https://messenger.abeto.co/",
+    "blurb": "Deliver the post around a tiny round planet, alongside other players doing the same rounds.",
+    "tags": [
+      "multiplayer",
+      "cosy",
+      "exploration"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#1a1a24",
+      "#f0b78a"
+    ]
+  },
+  {
+    "id": "kanso",
+    "title": "Kansō",
+    "creator": "kansogame.com",
+    "url": "https://www.kansogame.com/",
+    "site": "https://www.kansogame.com/",
+    "blurb": "Grow and prune a bonsai at your own pace. A slow, quiet game about patience.",
+    "tags": [
+      "chill",
+      "bonsai",
+      "relaxing"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#161a12",
+      "#b5d19a"
+    ]
+  },
+  {
+    "id": "haldane4",
+    "title": "HALDANE-4",
+    "creator": "denisbondare.com",
+    "url": "https://haldane4.denisbondare.com/",
+    "site": "https://haldane4.denisbondare.com/",
+    "blurb": "A short horror story drawn entirely in text characters, set in a research station under the Antarctic ice.",
+    "tags": [
+      "horror",
+      "story",
+      "ascii"
+    ],
+    "controls": [
+      "keyboard"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#0c1418",
+      "#7fc4d8"
+    ]
+  },
+  {
+    "id": "fantosmegamart",
+    "title": "Fanto's Mega-Mart",
+    "creator": "fantos-megamart.vercel.app",
+    "url": "https://fantos-megamart.vercel.app/",
+    "site": "https://fantos-megamart.vercel.app/",
+    "blurb": "A multiplayer race to fill your cart in a haunted grocery store. Grab the list, dodge whatever lives in aisle nine.",
+    "tags": [
+      "multiplayer",
+      "horror",
+      "race"
+    ],
+    "controls": [
+      "keyboard",
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#1a1022",
+      "#c49bf0"
+    ]
+  },
+  {
+    "id": "timeguessr",
+    "title": "TimeGuessr",
+    "creator": "timeguessr.com",
+    "url": "https://timeguessr.com/",
+    "site": "https://timeguessr.com/",
+    "blurb": "A historic photo, and two guesses: where on the map, and what year. Points for getting close on both.",
+    "tags": [
+      "history",
+      "geography",
+      "guessing"
+    ],
+    "controls": [
+      "mouse",
+      "touch"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#1c1a14",
+      "#e0c27a"
+    ]
+  },
+  {
+    "id": "tinyskies",
+    "title": "Tiny Skies",
+    "creator": "tinyskies.vercel.app",
+    "url": "https://tinyskies.vercel.app/",
+    "site": "https://tinyskies.vercel.app/",
+    "blurb": "Fly a biplane, a magic carpet or a boat around a tiny world, and light five braziers before the moon falls.",
+    "tags": [
+      "cosy",
+      "flying",
+      "exploration"
+    ],
+    "controls": [
+      "keyboard"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#121c26",
+      "#9cc8f0"
+    ]
+  },
+  {
+    "id": "vectortango",
+    "title": "Vector Tango",
+    "creator": "vector-tango.com",
+    "url": "https://www.vector-tango.com/play/",
+    "site": "https://www.vector-tango.com/play/",
+    "blurb": "Air traffic control in 3D: vector the arrivals onto the runway without letting any two get too close.",
+    "tags": [
+      "simulation",
+      "strategy",
+      "3d"
+    ],
+    "controls": [
+      "mouse"
+    ],
+    "license": "unstated",
+    "permission": "granted",
+    "category": "game",
+    "label": "Game",
+    "priority": "low",
+    "tint": [
+      "#0e1620",
+      "#7fb3e0"
+    ]
+  }
+]

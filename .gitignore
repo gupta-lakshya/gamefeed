@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+*.log
+qa/[0-9]*.json
+qa/*.jpg
+qa/report.csv
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome',chromiumSandbox:true})
+try{
+const p=await browser.newPage()
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+await p.route('https://**',async r=>{
+ if(r.request().resourceType()!=='document')return r.abort()
+ await new Promise(resolve=>setTimeout(resolve,1800))
+ await r.fulfill({contentType:'text/html',body:'<button>Demo</button>'})
+})
+await p.goto('http://127.0.0.1:8173/',{waitUntil:'domcontentloaded'})
+await p.click('#debug')
+await p.waitForSelector('iframe')
+await p.waitForTimeout(600)
+assert.equal(await p.innerText('#weighted'),'0.0s')
+await p.waitForTimeout(1700)
+await p.mouse.click(240,300)
+await p.waitForTimeout(6600)
+console.log(await p.innerText('#signal'),await p.innerText('#weighted'))
+assert.match(await p.innerText('#signal'),/80%/)
+assert.equal(await p.locator('#queue tr').count(),6)
+await p.click('#heart')
+await p.waitForTimeout(600)
+assert.match(await p.innerText('#interests'),/racing/)
+await p.click('#next')
+await p.waitForSelector('#historyRows tr')
+console.log(await p.innerText('#historyRows'))
+assert.deepEqual(errors,[])
+}finally{await browser.close()}
+})()
