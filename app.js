@@ -52,18 +52,61 @@ const lock=bindQueueLock(()=>{
   renderPanel();
 });
 try { lock.set(localStorage.getItem('gamefeed.lockNext')!=='false'); } catch {}
-document.getElementById('lockNext').hidden=!personal;
-function updateQueue() {
-  if (!personal || frontier < 0) return;
-  const start = frontier + 1 + lock.size();
-  const pending = cards.slice(start);
-  const byGame = new Map(pending.map(c=>[c._game,c]));
-  const ordered = rank(catalog.filter(g=>byGame.has(g)),catalog,profile,start)
-    .map(g=>byGame.get(g));
-  if (ordered.every((c,i)=>c===pending[i])) return;
-  for (const card of ordered) FEED.appendChild(card);
-  cards.splice(start,pending.length,...ordered);
-  requestPose();
+const options={explore:true,adaptive:false,novel:false,diverse:false};
+const recentSignals=[];
+const seen=new Set(Object.keys(profile).filter(id=>profile[id]?.visited));
+let feedPlan, lastChange='Initial ranking', movements=new Map();
+const input=id=>document.getElementById(id);
+for(const key of Object.keys(options)){
+  try {options[key]=JSON.parse(localStorage.getItem('gamefeed.'+key))??options[key]} catch {}
+  const field=input(key);
+  field.checked=options[key];
+  field.onchange=()=>{
+    options[key]=field.checked;
+    try {localStorage.setItem('gamefeed.'+key,String(field.checked))} catch {}
+    input('adaptive').disabled=!options.explore;
+    updateQueue(field.parentElement.textContent.trim()+(field.checked?' on':' off'));
+  };
+}
+input('adaptive').disabled=!options.explore;
+input('rankingControls').hidden=!personal;
+input('originalNote').hidden=personal;
+function remember(action){
+  recentSignals.push(action);
+  if(recentSignals.length>5)recentSignals.shift();
+}
+function calculateQueue(){
+  const m=model(catalog,profile);
+  const pending=cards.slice(frontier+1);
+  const eligible=new Set(pending.map(c=>c._game));
+  const context={games:catalog,historyDemo:profile,persona:'New user',recentSignals,options,seen,
+    pool:frontier<0?catalog:catalog.filter(g=>eligible.has(g)),
+    current:cards[frontier]?._game,priorGames:frontier>0?[cards[frontier-1]._game]:[],
+    queue:pending.map(c=>c._decision),advances:frontier+1,lockSize:lock.size()};
+  feedPlan=discoveryPolicy(m,context);
+  return rankGames(m,feedPlan,context);
+}
+function updateQueue(reason='Queue lock changed'){
+  if(!personal || frontier<0)return;
+  const original=new Map(cards.map((c,i)=>[c._game,i]));
+  const pending=cards.slice(frontier+1);
+  const ordered=calculateQueue().map(item=>{
+    const c=cards[original.get(item.g)];
+    c._decision=item;
+    return c;
+  });
+  movements=new Map();
+  ordered.forEach((c,i)=>{
+    const diff=original.get(c._game)-frontier-1-i;
+    if(diff)movements.set(c,diff);
+  });
+  lastChange=reason+' · '+movements.size+' moved';
+  if(movements.size){
+    for(let i=lock.size();i<ordered.length;i++)FEED.appendChild(ordered[i]);
+    cards.splice(frontier+1,pending.length,...ordered);
+    requestPose();
+  }
+  renderPanel();
 }
 function updateHeart(card) {
   const liked = !!profile[card._game.id]?.liked;
@@ -78,7 +121,8 @@ heart.onclick = () => {
   p.liked = !p.liked;
   saveProfile();
   updateHeart(card);
-  updateQueue();
+  remember('like');
+  updateQueue(p.liked?'Liked '+card._game.title:'Like removed');
 };
 const panel = document.querySelector('#metrics');
 const toggle = document.querySelector('#debug');
@@ -130,6 +174,7 @@ function finishView() {
   viewing=null;
   if (!['Quick skip','Long view','Qualified visit'].includes(result)) return;
   const p=profile[v.game.id] ??= {};
+  remember(result==='Quick skip'?'skip':'visit');
   recordVisit(p,result);
   saveProfile();
 }
@@ -162,11 +207,17 @@ function renderPanel(){
   document.getElementById('strength').value=v?.weight||0;
   const {tags,weights,score}=model(catalog,profile);
   const start=cards.findIndex(c=>c._isCurrent)+1;
-  rows('queue',cards.slice(start,start+6).map((c,i)=>{
-    const pos=start+i+1;
-    const why=!personal?'Original':i<lock.size()?'Locked':pos<=frontier+1?'Seen order':pos%5===0?'Discovery':
-      tags(c._game).filter(t=>weights.get(t)).join(', ')||'Baseline';
-    return [pos,c._game.title,why,score(c._game).toFixed(2)];
+  const upcoming=cards.slice(start,start+20);
+  const found=upcoming.filter(c=>c._decision.discovery).length;
+  put('lastChange',personal?lastChange:'Original order · Ranking paused');
+  put('feedMix',personal&&feedPlan?'Target '+feedPlan.rate+'% discovery · '+feedPlan.reason+
+    ' · '+found+' of '+upcoming.length+' upcoming':'');
+  rows('queue',upcoming.map((c,i)=>{
+    const pos=start+i+1, d=c._decision;
+    const label=d.discovery?'Discovery · '+d.reason:tags(c._game).filter(t=>weights.get(t)).join(', ')||'Baseline';
+    const why=!personal?'Original':pos<=frontier+1?'Seen order':(pos<=frontier+1+lock.size()?'Locked · ':'')+label;
+    const delta=movements.get(c);
+    return [pos,c._game.title,why,delta?(delta>0?'↑ ':'↓ ')+Math.abs(delta):'—',personal?d.score.toFixed(2):'—'];
   }));
   put('interests',[...weights].filter(([,w])=>w).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))
     .slice(0,8).map(([t,w])=>t+' '+(w>0?'+':'')+w.toFixed(2)).join('   ·   ')||'No signals yet');
@@ -176,10 +227,12 @@ function renderPanel(){
 }
 toggle.onclick=()=>{
   panel.hidden=!panel.hidden;
+  document.body.classList.toggle('inspecting',!panel.hidden);
   toggle.setAttribute('aria-expanded',String(!panel.hidden));
+  toggle.blur();
   renderPanel();
 };
-document.querySelector('#dismiss').onclick=()=>{toggle.click();toggle.focus()};
+document.querySelector('#dismiss').onclick=()=>{toggle.click();FEED.focus()};
 setInterval(()=>{tickView();renderPanel()},500);
 
 init();
@@ -198,7 +251,8 @@ async function init() {
   }
 
   catalog = data;
-  const games = personal ? rank(data,data,profile,0) : data;
+  const decisions=personal?calculateQueue():data.map(g=>({g}));
+  const games=decisions.map(d=>d.g);
   if (!games.length) {
     FEED.innerHTML = '<div class="empty"><h2>Nothing here yet</h2></div>';
     return;
@@ -206,6 +260,7 @@ async function init() {
 
   games.forEach(game => FEED.appendChild(buildCard(game)));
   cards = [...FEED.querySelectorAll('.card')];
+  cards.forEach((card,i)=>card._decision=decisions[i]);
   frontier = 0;
   markCurrent(cards[0]);
 
@@ -393,10 +448,12 @@ function scheduleSettle() {
 function settle() {
   const card = currentCard();
   if (!card) return;
+  const changed=!card._isCurrent || mounted!==card;
   markCurrent(card);
   if (mounted !== card) mount(card);
+  seen.add(card._game.id);
   frontier = Math.max(frontier,cards.indexOf(card));
-  updateQueue();
+  if(changed)updateQueue(recent[0]?.[1]||'Initial ranking');
 }
 
 /* The chrome belongs to whichever card is in view, so it moves with it. */
