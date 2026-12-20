@@ -182,6 +182,33 @@ function finishView() {
   recordVisit(p,result);
   saveProfile();
 }
+input('resetFeed').onclick=()=>{
+  if(!confirm('Reset this feed and restart from the top? This clears likes, skips and visit history for this site in this browser. Your mode and ranking settings stay the same.'))return;
+  try {
+    localStorage.removeItem(prefKey);
+  } catch {
+    alert('Browser storage is unavailable. Could not clear saved preferences.');
+    return;
+  }
+  // Do not let pagehide count the game that was open during the reset.
+  viewing=null;
+  try {sessionStorage.setItem('gamefeed.reopenDev','1')} catch {}
+  history.scrollRestoration='manual';
+  FEED.scrollTop=0;
+  location.reload();
+};
+// Keep a second open tab from writing the old profile back after a reset.
+window.addEventListener('storage',event=>{
+  if(event.key!==prefKey || event.newValue!==null)return;
+  profile={};
+  seen.clear();
+  recentSignals.length=0;
+  recent.length=0;
+  viewing=null; // Discard this in-progress visit without interrupting gameplay.
+  const current=cards.find(c=>c._isCurrent);
+  if(current)updateHeart(current);
+  updateQueue('Profile cleared in another tab');
+});
 window.addEventListener('pagehide',finishView);
 window.addEventListener('pageshow',e=>{
   if(e.persisted && mounted){
