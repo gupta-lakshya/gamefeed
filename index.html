@@ -376,6 +376,15 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 <label><input type="checkbox" id="adaptive"> Adaptive discovery</label>
 </div>
 <button type="button" id="lockNext" aria-pressed="true">Lock next 5 · On</button><button type="button" id="resetFeed">Reset feed</button></div>
+<label style="display:block;margin-top:12px"><input type="checkbox" id="xRank"> X-style ranking</label>
+<p>Estimate likes, plays, replays, skips and dwell. Community signals are optional.</p>
+<details id="network"><summary style="cursor:pointer;color:#80e6c1;padding:12px 0">Community ranking</summary>
+<p>Opt in to share a random browser ID, likes, visit outcomes, capped engagement and ranking decisions with Gamefeed. Reset feed deletes your recorded events.</p>
+<label><input type="checkbox" id="share"> Share activity</label>
+<label><input type="checkbox" id="hybrid" disabled> Hybrid ranking</label>
+<p id="sync"></p><p id="aggregate"></p>
+</details>
+<div id="scoreTrace" hidden><h3>First unlocked recommendation</h3><p id="breakdown"></p></div>
 <p id="lastChange" aria-live="polite"></p><p id="feedMix"></p><div class="liveTable">
 <table><thead><tr><th>#</th><th>Game</th><th>Reason</th><th>Move</th><th>Score</th></tr></thead><tbody id="queue"></tbody></table></div>
 <h3>Interest weights</h3><p id="interests"></p>
@@ -387,6 +396,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 </aside>
 
 <script src="/engine.js"></script>
+<script src="/community.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

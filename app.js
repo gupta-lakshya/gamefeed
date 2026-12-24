@@ -79,8 +79,9 @@ function remember(action){
   recentSignals.push(action);
   if(recentSignals.length>5)recentSignals.shift();
 }
+const community=communityClient();
 function calculateQueue(){
-  const m=model(catalog,profile);
+  const m=community.rank(model(catalog,profile));
   const pending=cards.slice(frontier+1);
   const eligible=new Set(pending.map(c=>c._game));
   const context={games:catalog,historyDemo:profile,persona:'New user',recentSignals,options,seen,
@@ -88,7 +89,9 @@ function calculateQueue(){
     current:cards[frontier]?._game,priorGames:frontier>0?[cards[frontier-1]._game]:[],
     queue:pending.map(c=>c._decision),advances:frontier+1,lockSize:lock.size()};
   feedPlan=discoveryPolicy(m,context);
-  return rankGames(m,feedPlan,context);
+  const ranked=rankGames(m,feedPlan,context);
+  if(m.parts)for(const d of ranked)d.parts=m.parts(d.g);
+  return ranked;
 }
 function updateQueue(reason='Queue lock changed'){
   if(!personal || frontier<0)return;
@@ -125,6 +128,7 @@ heart.onclick = () => {
   p.liked = !p.liked;
   saveProfile();
   updateHeart(card);
+  community.log(card._game,p.liked?'Like':'Unlike');
   remember('like');
   updateQueue(p.liked?'Liked '+card._game.title:'Like removed');
 };
@@ -134,7 +138,7 @@ const recent = [];
 const seconds = ms => ms == null ? '—' : (ms/1000).toFixed(1)+'s';
 function beginView(game,frame) {
   const now = performance.now();
-  viewing = {game,frame,start:now,last:now,load:null,visible:0,effective:0,
+  viewing = {game,frame,decision:community.snapshot(cards.find(c=>c._game===game)),start:now,last:now,load:null,visible:0,effective:0,
     focusTime:0,focuses:0,focused:false,hover:false,weight:0,state:'Loading'};
   frame.addEventListener('pointerenter',()=>{if(viewing?.frame===frame){viewing.hover=true;tickView()}});
   frame.addEventListener('pointerleave',()=>{if(viewing?.frame===frame){viewing.hover=false;tickView()}});
@@ -173,6 +177,7 @@ function finishView() {
   if (!v) return;
   tickView();
   const result=outcome(v,personal);
+  community.log(v.game,result,v.effective,v.decision);
   recent.unshift([v.game.title,result,seconds(v.load),v.focuses,seconds(v.effective)]);
   recent.length=Math.min(20,recent.length);
   viewing=null;
@@ -182,8 +187,9 @@ function finishView() {
   recordVisit(p,result);
   saveProfile();
 }
-input('resetFeed').onclick=()=>{
-  if(!confirm('Reset this feed and restart from the top? This clears likes, skips and visit history for this site in this browser. Your mode and ranking settings stay the same.'))return;
+input('resetFeed').onclick=async()=>{
+  if(!confirm('Reset this feed and restart from the top? This clears likes, skips and visit history for this site in this browser and any linked community activity. Your mode and ranking settings stay the same.'))return;
+  if(community.hasToken()&&!await community.reset())return;
   try {
     localStorage.removeItem(prefKey);
   } catch {
@@ -228,6 +234,7 @@ function renderPanel(){
   if(panel.hidden)return;
   const v=viewing;
   const put=(key,value)=>document.getElementById(key).textContent=value;
+  community.explain();
   put('gameName',v?.game.title || 'Between games');
   put('signal',v ? v.state+' · '+Math.round(v.weight*100)+'%' : 'Idle');
   put('elapsed',v ? seconds(v.load ?? performance.now()-v.start) : '—');
@@ -245,8 +252,9 @@ function renderPanel(){
     ' · '+found+' of '+upcoming.length+' upcoming':'');
   rows('queue',upcoming.map((c,i)=>{
     const pos=start+i+1, d=c._decision;
-    const label=d.discovery?'Discovery · '+d.reason:tags(c._game).filter(t=>weights.get(t)).join(', ')||'Baseline';
-    const why=!personal?'Original':pos<=frontier+1?'Seen order':(pos<=frontier+1+lock.size()?'Locked · ':'')+label;
+    const label=d.discovery?'Discovery · '+d.reason:d.trace?.sources||tags(c._game).filter(t=>weights.get(t)).join(', ')||'Baseline';
+    const driver=d.parts?.filter(t=>t[1]>0).sort((a,b)=>b[1]-a[1])[0]?.[0];
+    const why=!personal?'Original':pos<=frontier+1?'Seen order':(pos<=frontier+1+lock.size()?'Locked · ':'')+(!d.discovery&&driver&&driver!=='Personal'?driver:label);
     const delta=movements.get(c);
     return [pos,c._game.title,why,delta?(delta>0?'↑ ':'↓ ')+Math.abs(delta):'—',personal?d.score.toFixed(2):'—'];
   }));
@@ -295,6 +303,7 @@ async function init() {
   frontier = 0;
   markCurrent(cards[0]);
 
+  community.refresh();
   watchScroll();
   wirePager();
   wireWrap();

@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const files = [
-  'index.html', 'app.js', 'engine.js', 'catalog.json',
+  'x-algorithm-LICENSE.txt', 'index.html', 'app.js', 'community.js', 'engine.js', 'catalog.json',
   'playground.html', 'playground.js', 'playground.css'
 ];
 fs.mkdirSync('dist', { recursive: true });

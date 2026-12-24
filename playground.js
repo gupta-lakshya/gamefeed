@@ -36,6 +36,7 @@ function showMix({rate,reason}){
 
 function render(message){
   const m=model(games,historyDemo,personas[persona]);
+  if($('xRank').checked)xRanker(m,historyDemo);
   const before=new Map(queue.map(({g},i)=>[g.id,i+1]));
   const options=Object.fromEntries(['explore','adaptive','novel','diverse'].map(id=>[id,$(id).checked]));
   const context={games,historyDemo,persona,recentSignals,options,seen,current,queue,advances,lockSize:lock.size()};
@@ -67,7 +68,7 @@ function render(message){
   $('count').textContent=queue.length+' games';
   $('list').replaceChildren();
   $('list').scrollTop=0;
-  queue.forEach(({g,score,diversity,novelty,discovery,reason},i)=>{
+  queue.forEach(({g,trace,score,diversity,novelty,discovery,reason},i)=>{
     const old=before.get(g.id),delta=old-i-1;
     const row=document.createElement('details');
     row.innerHTML='<summary class="ranks"><small></small><b></b><span></span><strong style="font:600 13px system-ui;letter-spacing:0"></strong></summary><p></p><button>Try this game →</button>';
@@ -87,7 +88,7 @@ function render(message){
     row.querySelector('p').textContent=(old?'Rank '+old+' → '+(i+1)+'. ':'')+
       (i<lock.size()?'Locked position. Scores still update. ':'')+
       (discovery?reason+' pick regardless of score. ':'')+
-      [...parts,'diversity '+signed(diversity),'seen '+signed(novelty)].join(' · ');
+      [...(trace?[xExplain(trace)]:parts),'diversity '+signed(diversity),'seen '+signed(novelty)].join(' · ');
     row.querySelector('button').onclick=()=>choose(g,'Selected '+g.title);
     $('list').append(row);
   });
@@ -154,7 +155,7 @@ async function boot(){
   }
   for(const g of games)$('pick').add(new Option(g.title,g.id));
   $('pick').onchange=()=>choose(games[$('pick').selectedIndex],'Selected '+$('pick').selectedOptions[0].text);
-  $('reset').onclick=()=>{lock.set(true);$('adaptive').checked=false;reset('New user')};
+  $('reset').onclick=()=>{lock.set(true);$('adaptive').checked=false;$('xRank').checked=false;reset('New user')};
   for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>act(b.dataset.action);
   for(const input of document.querySelectorAll('input'))input.onchange=()=>render(input.parentElement.textContent.trim()+(input.checked?' on':' off'));
   $('play').onclick=()=>{

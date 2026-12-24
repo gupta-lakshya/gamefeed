@@ -66,7 +66,8 @@ function rankGames(m,{rate},{games,historyDemo,options,seen,current,queue,advanc
   const fixed=queue.slice(0,lockSize).filter(item=>item.g!==current);
   const remaining=pool.filter(g=>g!==current);
   const selected=[],prior=current?[...priorGames,current]:[];
-  const affinity=new Map(remaining.map(g=>[g,m.score(g)]));
+  const traces=m.evaluatePool?.(remaining);
+  const affinity=new Map(remaining.map(g=>[g,traces?traces.get(g).value:m.score(g)]));
   while(remaining.length){
     const pinned=fixed[selected.length];
     const position=advances+selected.length+1;
@@ -85,11 +86,70 @@ function rankGames(m,{rate},{games,historyDemo,options,seen,current,queue,advanc
       if(!best||score>best.score)best={g,score,diversity,novelty,discovery,reason};
       if(discovery)break;
     }
+    if(traces)best.trace=traces.get(best.g);
     selected.push(best);
     prior.push(best.g);
     remaining.splice(remaining.indexOf(best.g),1);
   }
   return selected;
+}
+
+// Adapted from xai-org/x-algorithm 7e15606, xai-value-model/scoring.rs.
+// Apache-2.0, see /x-algorithm-LICENSE.txt. JS port with Gamefeed actions,
+// priors, weights and a bounded negative range. No Phoenix checkpoint required.
+function xValue(p){
+  const engagement=0.5+6*p.like+4*p.play+3*p.replay-5*p.negative;
+  const skipFactor=Math.pow(Math.max(1e-6,p.skip+1),-2);
+  const timeFactor=1+0.8*p.dwell;
+  const raw=engagement<0?engagement:engagement*skipFactor*timeFactor;
+  const value=raw<0?(raw+5)/18*0.001:raw+0.001;
+  return {engagement,skipFactor,timeFactor,value};
+}
+function xRanker(m,history,community={},session){
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  const predict=g=>{
+    const signals=community[g.id]||{},r=signals.rates;
+    const h=history[g.id]||{};
+    const taste=Math.tanh(m.score(g)/10);
+    const recent=session?Math.tanh(session.score(g)/10):0;
+    const peer=signals.peer??0;
+    const quality=signals.global??0;
+    const affinity=0.55*taste+0.2*peer+0.1*recent+0.1*quality+0.05*(signals.trend||0);
+    // Shrink observed rates toward shared priors for small samples.
+    const rate=(key,prior)=>r?(r.n*r[key]+8*prior)/(r.n+8):prior;
+    const p={
+      like:clamp(rate('like',.08)+.32*affinity),
+      play:clamp(rate('play',.35)+.52*affinity),
+      replay:clamp(rate('replay',.06)+.17*affinity+.08*Math.min(2,h.returns||0)),
+      skip:clamp(rate('skip',.32)-.38*affinity+.12*Math.min(3,h.skips||0)),
+      dwell:clamp(rate('dwell',.3)+.45*affinity),
+      negative:h.disliked?1:0
+    };
+    const sources=[taste?'Tags':'',peer?'Peers':'',recent?'Session':'',r||quality?'Activity':'',signals.trend?'Trend':''].filter(Boolean);
+    return {g,p,sources:sources.join(' + ')||'Prior',...xValue(p)};
+  };
+  m.evaluatePool=pool=>{
+    const ordered=pool.map(predict).sort((a,b)=>b.value-a.value);
+    const counts=new Map(),results=new Map();
+    for(const t of ordered){
+      const creator=t.g.creator||t.g.id;
+      const k=counts.get(creator)||0;
+      counts.set(creator,k+1);
+      t.creatorFactor=.5+.5*Math.pow(.6,k);
+      t.value*=t.creatorFactor;
+      results.set(t.g,t);
+    }
+    return results;
+  };
+  return m;
+}
+function xExplain(t){
+  const fmt=v=>v.toFixed(2);
+  const actions=Object.entries(t.p).map(([name,v])=>name+' '+Math.round(v*100)+'%');
+  return 'X-style · '+t.sources+' · estimates · '+actions.join(' · ')+
+    ' | (engagement '+fmt(t.engagement)+(t.engagement<0?' · negative offset':
+    ' × skip '+fmt(t.skipFactor)+' × time '+fmt(t.timeFactor)+' + 0.001')+
+    ') × creator '+fmt(t.creatorFactor)+' = '+fmt(t.value);
 }
 function outcome(v,personal=true) {
   if (!personal) return 'Original mode';
