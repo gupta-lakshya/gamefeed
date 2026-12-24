@@ -6,13 +6,13 @@ Local game discovery and recommendation experiment based on the Taskies Games fe
 
 With Node.js 24 installed, run `npm ci`, then `node server.cjs` or double-click `start.cmd` on Windows. Open http://127.0.0.1:8173/ in a browser with internet access.
 
-Use **For you** to personalize upcoming games, **Original** for the captured order, and **Dev** to inspect estimated engagement. The personal profile stays in local storage. All live feed modes automatically send new feedback and completed visits to PostgreSQL. A dismissible first-use notice explains tracking. **Dev → Community ranking** shows connection status, pending saves and aggregate results.
+The public feed uses X-style ranking for everyone. Dev shows the active ranker, estimated engagement and queue, and provides Reset feed. Previous algorithm selections are ignored while the browser identity, likes and visit history are preserved. The personal profile stays in local storage. All live feed modes automatically send new feedback and completed visits to PostgreSQL. A dismissible first-use notice explains tracking. **Dev → Community ranking** shows connection status, pending saves and aggregate results.
 
 ## Community experiment
 
 Set DATABASE_URL in the ignored project .env to a Neon PostgreSQL connection string. The local server loads it at startup. Vercel needs its own server-side environment variable. The first API request creates gf_players and gf_events. For offline tests set EMBEDDED_DB=1 before starting the server to use PGlite in .gamefeed-db instead.
 
-Tracking starts without opening Dev, including for browsers with the former sharing switch off. Existing local feedback is never backfilled. Turn Hybrid ranking on and off to compare the same upcoming games. Original keeps catalog order and labels its visits separately. Disable Lock next 5 to see immediate movement. Community refreshes after writes and every minute in an active hybrid tab. The current game stays mounted.
+Tracking starts without opening Dev, including for browsers with the former sharing switch off. Existing local feedback is never backfilled. On localhost, open Dev and select Hybrid ranking to compare the same upcoming games. Clear both ranker checkboxes for Personal. Original keeps catalog order and labels its visits separately. Disable Lock next 5 to see immediate movement. Community signals refresh after writes and every minute in an active X-style or Hybrid tab. The current game stays mounted.
 
 - Each live feed browser gets a random token. Only its hash is stored on the server. A reset revokes that hash and deletes its events. Clearing browser storage first loses access to the remote reset.
 - Events are sent when feedback changes or a visit ends. Up to 100 unsent events are buffered per tab in session storage and retried with the same IDs. Closing a disconnected tab can lose unsent events. The feed remains usable during outages. Reset requires the database to confirm deletion before the browser rotates its identity.
@@ -24,9 +24,9 @@ Tracking starts without opening Dev, including for browsers with the former shar
 
 Run `node qa/community.cjs` to test five identities, ranking and reset with in-memory PostgreSQL and Chrome. This test never uses the Neon connection.
 
-## X-style ranking experiment
+## Default X-style ranking
 
-Turn on **X-style ranking** in Dev or the playground. This switches off the hybrid blend. The main feed uses shared aggregates when available. The playground works from its demo profile alone. Both keep the existing discovery, diversity, seen and lock controls.
+The main feed starts with X-style scoring, including while shared signals load. Original, Personal and Hybrid comparisons are available in Dev only on localhost or a loopback IP. These overrides last for the current tab session. The standalone playground still allows simulated comparisons. The main feed uses shared aggregates when available. The playground works from its demo profile alone. Both keep the existing discovery, diversity, seen and lock controls.
 
 The JavaScript implementation in engine.js adapts the multiplicative branch of [X's value model](https://github.com/xai-org/x-algorithm/blob/7e15606a396122627075f34345461fa9090c8ac2/xai-value-model/scoring.rs) at 7e15606. Gamefeed supplies its own estimates and settings.
 

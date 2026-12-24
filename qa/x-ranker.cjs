@@ -29,10 +29,19 @@ assert.equal(stats.stats['x-v1'].plays,3);
    await page.route('https://**',r=>r.abort());
    page.setDefaultTimeout(6000);
    const url='http://127.0.0.1:8173/';
-   await page.goto(url);
+   await page.addInitScript(()=>{
+     if(window===top){
+       localStorage.setItem('gamefeed.mode','original');
+       localStorage.setItem('gamefeed.community',JSON.stringify({token:'a'.repeat(64),x:false,hybrid:true}));
+     }
+   });
+   await page.goto(url,{waitUntil:'domcontentloaded'});
    const frame=await page.waitForSelector('iframe');
    await page.click('#debug');
+   assert.ok(await page.isChecked('#xRank'));
+   assert.equal(await page.innerText('#mode'),'For you');
    await page.click('#heart');
+   await page.uncheck('#xRank');
    const order=()=>page.locator('#queue td:nth-child(2)').allTextContents();
    const before=await order();
    await page.check('#xRank');
@@ -42,7 +51,7 @@ assert.equal(stats.stats['x-v1'].plays,3);
    await page.uncheck('#xRank');
    assert.deepEqual(await order(),before);
    await page.goto(url+'playground');
-   assert.ok(requests.some(r=>r.event?.kind==='Like'&&r.event.mode==='personal'));
+   assert.ok(requests.some(r=>r.event?.kind==='Like'&&r.event.mode==='x-v1'));
    const count=requests.length;
    await page.check('#xRank');
    await page.click('[data-action="like"]');

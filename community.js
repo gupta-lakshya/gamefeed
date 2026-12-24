@@ -16,23 +16,24 @@ function blend(m,session,data){
 function communityClient(){
   const hybrid=input('hybrid'),status=input('sync');
   const x=input('xRank');
-  x.disabled=!personal;
   const key='gamefeed.community';
   let token,data,version=0,timer,resetting=false;
   const session=new Map();
   function read(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
   const newToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
   function persist(){
-    try{localStorage.setItem(key,JSON.stringify({token,hybrid:hybrid.checked,x:x.checked}))}
+    try{localStorage.setItem(key,JSON.stringify({token}))}
     catch{storageOK=false}
   }
   function restore(){
     const prefs=read();
     token=/^[a-f0-9]{64}$/.test(prefs?.token)?prefs.token:newToken();
-    x.checked=!!prefs?.x;
-    hybrid.checked=!x.checked&&!!prefs?.hybrid;
-    hybrid.disabled=!personal;
-    if(token!==prefs?.token||Object.hasOwn(prefs||{},'enabled'))persist();
+    let testMode;
+    if(testingRankers)try{testMode=sessionStorage.getItem('gamefeed.testRanker')}catch{}
+    x.checked=!['personal','hybrid'].includes(testMode);
+    hybrid.checked=testMode==='hybrid';
+    hybrid.disabled=x.disabled=!testingRankers||!personal;
+    if(token!==prefs?.token||['enabled','x','hybrid'].some(k=>Object.hasOwn(prefs||{},k)))persist();
     data=null;version++;
     status.textContent='Connecting…';
     input('aggregate').textContent='';
@@ -74,7 +75,9 @@ function communityClient(){
   hybrid.onchange=x.onchange=e=>{
     if(e.target===x&&x.checked)hybrid.checked=false;
     if(e.target===hybrid&&hybrid.checked)x.checked=false;
-    persist();
+    if(testingRankers)try{
+      sessionStorage.setItem('gamefeed.testRanker',x.checked?'x-v1':hybrid.checked?'hybrid':'personal');
+    }catch{}
     if(!data){status.textContent='Connecting…';refresh()}
     updateQueue(x.checked?'X-style ranking':hybrid.checked?'Hybrid ranking':'Personal ranking');
   };
@@ -142,7 +145,7 @@ function communityClient(){
   }
   function snapshot(card){
     if(!active())return {skip:true};
-    return {mode:!personal?'original':x.checked?'x-v1':using()?'hybrid':'personal',position:cards.indexOf(card)+1,
+    return {mode:!personal?'original':!testingRankers||x.checked?'x-v1':using()?'hybrid':'personal',position:cards.indexOf(card)+1,
       discovery:!!card?._decision.discovery,score:card?._decision.score||0};
   }
   async function reset(){
@@ -155,10 +158,12 @@ function communityClient(){
   }
   function rank(m){
     const recent=session.size?model(catalog,Object.fromEntries(session)):null;
-    if(x.checked)return xRanker(m,profile,active()?data?.games:undefined,recent);
+    if(!testingRankers||x.checked)return xRanker(m,profile,active()?data?.games:undefined,recent);
     return using()?blend(m,recent,data):m;
   }
   function explain(){
+    input('rankerName').textContent=!personal?'Original order':x.checked?'X-style ranking':
+      hybrid.checked?(using()?'Hybrid ranking':'Hybrid · using personal signals until connected'):'Personal ranking';
     const card=cards.slice(frontier+1+lock.size()).find(c=>!c._decision.discovery);
     const d=card?._decision;
     input('scoreTrace').hidden=!personal||(!x.checked&&!hybrid.checked);

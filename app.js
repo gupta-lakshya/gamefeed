@@ -28,21 +28,25 @@ let cards = [];
 let mounted = null;    // the one card holding a live iframe
 let settleTimer = null;
 
+// Ranker comparisons are local test tools. Public visits always use X-style.
+const testingRankers=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const prefKey = 'gamefeed.preferences.v1';
 let profile = {}, personal = true, storageOK = true;
 try {
   profile = JSON.parse(localStorage.getItem(prefKey)) || {};
-  personal = localStorage.getItem('gamefeed.mode') !== 'original';
+  personal = !testingRankers || sessionStorage.getItem('gamefeed.testOrder') !== 'original';
 } catch { storageOK=false; }
 const mode = document.querySelector('#mode');
 const heart = document.querySelector('#heart');
 mode.textContent = personal ? 'For you' : 'Original';
-mode.onclick = () => {
-  try { localStorage.setItem('gamefeed.mode', personal ? 'original' : 'personal'); }
+for(const id of ['testModes','testRankers'])document.getElementById(id).hidden=!testingRankers;
+function switchTestOrder() {
+  if(!testingRankers)return;
+  try { sessionStorage.setItem('gamefeed.testOrder', personal ? 'original' : 'personal'); }
   catch { return; }
   try { if(!panel.hidden)sessionStorage.setItem('gamefeed.reopenDev','1'); } catch {}
   location.reload();
-};
+}
 function saveProfile() {
   try { localStorage.setItem(prefKey, JSON.stringify(profile)); } catch { storageOK=false; }
 }
@@ -72,7 +76,7 @@ for(const key of Object.keys(options)){
 input('adaptive').disabled=!options.explore;
 for(const [id,selected] of [['choosePersonal',personal],['chooseOriginal',!personal]]){
   input(id).setAttribute('aria-pressed',String(selected));
-  input(id).onclick=()=>{if(!selected)mode.click()};
+  input(id).onclick=()=>{if(!selected)switchTestOrder()};
 }
 input('originalNote').hidden=personal;
 function remember(action){

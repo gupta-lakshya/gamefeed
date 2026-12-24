@@ -49,6 +49,8 @@ async function call(i,action='read',event,status=200){
    await p.click('#debug');await p.click('#network summary');
    await p.waitForFunction(()=>document.querySelector('#sync').textContent.includes('Connected'));
    const order=()=>p.locator('#queue td:nth-child(2)').allTextContents();
+   assert.ok(await p.isChecked('#xRank'));
+   await p.uncheck('#xRank');
    const before=await order();
    await p.check('#hybrid');
    const after=await order();
@@ -95,9 +97,11 @@ async function call(i,action='read',event,status=200){
    await Promise.all([saved(),fresh.click('#heart')]);
    assert.equal(attempts.length,2);
    assert.equal(attempts[0].event.id,attempts[1].event.id);
-   assert.equal(attempts[1].event.mode,'personal');
+   assert.equal(attempts[1].event.mode,'x-v1');
    assert.equal((await call(1)).players,4);
-   await Promise.all([fresh.waitForNavigation(),fresh.click('#mode')]);
+   await fresh.click('#debug');
+   await Promise.all([fresh.waitForNavigation(),fresh.click('#chooseOriginal')]);
+   await fresh.click('#dismiss');
    await fresh.waitForSelector('iframe');
    assert.equal(await fresh.textContent('#mode'),'Original');
    assert.equal(await fresh.isVisible('#trackingNotice'),false);

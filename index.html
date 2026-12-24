@@ -359,7 +359,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 </template>
 
 
-<div class="chrome" id="prefs"><button id="mode" title="Switch between personalized and original order">For you</button><button id="heart" aria-label="Like game">♡</button><button id="debug" aria-controls="metrics" aria-expanded="false" title="Developer dashboard">Dev</button></div>
+<div class="chrome" id="prefs"><span id="mode" style="padding:0 7px">For you</span><button id="heart" aria-label="Like game">♡</button><button id="debug" aria-controls="metrics" aria-expanded="false" title="Developer dashboard">Dev</button></div>
 <aside hidden id="metrics" aria-label="Developer dashboard">
 <button id="dismiss" aria-label="Close dashboard">×</button>
 <h3>Developer dashboard</h3>
@@ -368,12 +368,14 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 <div class="stats"><span>Frame load<b id="elapsed"></b></span><span>Visible<b id="dwell"></b></span><span>Focus events<b id="focusCount"></b></span><span>Weighted<b id="weighted"></b></span></div>
 <p>If you leave now · <strong id="decision"></strong></p>
 <h3>Up next</h3>
+<div id="testModes" hidden>
 <div id="feedModes" role="group" aria-label="Feed mode">
   <button type="button" id="chooseOriginal">Original</button>
   <button type="button" id="choosePersonal">For you</button>
 </div>
 <p id="originalNote">Original keeps the catalog order. Set your options below, then select For you to apply them.</p>
-<p id="modeHint">Switching modes reloads the feed.</p>
+<p id="modeHint">Local testing only. Switching feed order reloads this tab.</p>
+</div>
 <div id="rankingControls">
 <div class="choices">
 <label><input type="checkbox" id="diverse"> Genre diversity</label>
@@ -382,12 +384,14 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 <label><input type="checkbox" id="adaptive"> Adaptive discovery</label>
 </div>
 <button type="button" id="lockNext" aria-pressed="true">Lock next 5 · On</button><button type="button" id="resetFeed">Reset feed</button></div>
+<div id="testRankers" hidden>
 <label style="display:block;margin-top:12px"><input type="checkbox" id="xRank"> X-style ranking</label>
-<p>Estimate likes, plays, replays, skips and dwell. Includes community signals when available.</p>
+<label><input type="checkbox" id="hybrid" disabled> Hybrid ranking</label>
+<p>Clear both for Personal ranking.</p></div>
+<p id="rankerName">X-style ranking</p>
 <details id="network"><summary style="cursor:pointer;color:#80e6c1;padding:12px 0">Community ranking</summary>
 <p>Activity tracking is on in every feed mode. Gamefeed stores a hashed browser ID, feedback, visit outcomes, capped engagement, feed position and ranking decisions. Reset feed deletes recorded events for this browser.</p>
 <p id="pending" role="status"></p>
-<label><input type="checkbox" id="hybrid" disabled> Hybrid ranking</label>
 <p id="sync"></p><p id="aggregate"></p>
 </details>
 <div id="scoreTrace" hidden><h3>First unlocked recommendation</h3><p id="breakdown"></p></div>
