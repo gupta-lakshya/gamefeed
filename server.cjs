@@ -8,7 +8,6 @@ const embeddedQuery=async(sql,args)=>{
   return (await db.query(sql,args)).rows;
 };
 const routes = {
-  '/x-algorithm-LICENSE.txt':'x-algorithm-LICENSE.txt',
   '/community.js':'community.js',
   '/': 'index.html',
   '/playground': 'playground.html',

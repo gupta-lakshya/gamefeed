@@ -95,7 +95,7 @@ function rankGames(m,{rate},{games,historyDemo,options,seen,current,queue,advanc
 }
 
 // Adapted from xai-org/x-algorithm 7e15606, xai-value-model/scoring.rs.
-// Apache-2.0, see /x-algorithm-LICENSE.txt. JS port with Gamefeed actions,
+// JS port with Gamefeed actions,
 // priors, weights and a bounded negative range. No Phoenix checkpoint required.
 function xValue(p){
   const engagement=0.5+6*p.like+4*p.play+3*p.replay-5*p.negative;

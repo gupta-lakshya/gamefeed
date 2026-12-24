@@ -27,7 +27,7 @@ Run `node qa/community.cjs` to test five identities, ranking and reset with in-m
 
 Turn on **X-style ranking** in Dev or the playground. This switches off the hybrid blend. The main feed can use shared aggregates when Share activity is enabled. The playground works from its demo profile alone. Both keep the existing discovery, diversity, seen and lock controls.
 
-The JavaScript implementation in engine.js adapts the multiplicative branch of [X's value model](https://github.com/xai-org/x-algorithm/blob/7e15606a396122627075f34345461fa9090c8ac2/xai-value-model/scoring.rs) at 7e15606. See [Apache 2.0 license](x-algorithm-LICENSE.txt). Gamefeed supplies its own estimates and settings.
+The JavaScript implementation in engine.js adapts the multiplicative branch of [X's value model](https://github.com/xai-org/x-algorithm/blob/7e15606a396122627075f34345461fa9090c8ac2/xai-value-model/scoring.rs) at 7e15606. Gamefeed supplies its own estimates and settings.
 
 1. Score the full eligible catalog. Estimate like, play, replay, skip and normalized dwell using tag affinity and optional peer, popularity, trend and recent activity. Shrink per-game observations toward eight prior observations. Each other browser contributes at most once per game. The percentages are heuristic estimates until evaluated on held-out traffic.
 2. Combine 0.5 + 6 × like + 4 × play + 3 × replay − 5 × explicit negative feedback. For nonnegative results multiply by (1 + skip)⁻² and (1 + 0.8 × dwell), then add 0.001. Route negative values through the small offset range. Dwell is a fraction of 30 weighted seconds.
