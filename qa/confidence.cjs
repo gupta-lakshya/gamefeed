@@ -10,6 +10,7 @@ await p.route('https://**',async r=>{
  await new Promise(resolve=>setTimeout(resolve,1800))
  await r.fulfill({contentType:'text/html',body:'<button>Demo</button>'})
 })
+await require('./mock-community.cjs')(p)
 await p.goto('http://127.0.0.1:8173/',{waitUntil:'domcontentloaded'})
 await p.click('#debug')
 await p.waitForSelector('iframe')

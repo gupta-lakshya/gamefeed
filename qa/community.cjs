@@ -43,7 +43,7 @@ async function call(i,action='read',event,status=200){
    const p=await browser.newPage();
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.route('https://**',r=>r.abort());
-   await p.addInitScript(token=>{if(window===top&&!sessionStorage.init){localStorage.setItem('gamefeed.community',JSON.stringify({token,enabled:true,hybrid:false}));sessionStorage.init=1}},keys[0]);
+   await p.addInitScript(token=>{if(window===top&&!sessionStorage.init){localStorage.setItem('gamefeed.community',JSON.stringify({token,enabled:false,hybrid:false}));sessionStorage.init=1}},keys[0]);
    p.setDefaultTimeout(10000);
    await p.goto(url);
    await p.click('#debug');await p.click('#network summary');
@@ -67,9 +67,49 @@ async function call(i,action='read',event,status=200){
    await p.waitForTimeout(500);
    p.on('dialog',d=>d.accept());
    await Promise.all([p.waitForNavigation(),p.click('#resetFeed')]);
-   assert.ok(!await p.evaluate(()=>JSON.parse(localStorage.getItem('gamefeed.community'))?.token));
+   const identity=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('gamefeed.community')).token);
+   const afterReset=await identity();
+   assert.match(afterReset,/^[a-f0-9]{64}$/);
+   assert.notEqual(afterReset,keys[0]);
    await call(0,'save',event(55));
    assert.equal((await call(1)).players,3);
+   // New visitors never need to open Dev or interact with a sharing switch.
+   const fresh=await browser.newPage();
+   fresh.setDefaultTimeout(10000);
+   await fresh.route('https://**',r=>r.abort());
+   const attempts=[];
+   await fresh.route('**/api/community',r=>{
+     const body=r.request().postDataJSON();
+     if(body.action==='save'){
+       attempts.push(body);
+       if(attempts.length===1)return r.fulfill({status:503,json:{}});
+     }
+     return r.continue();
+   });
+   await fresh.goto(url);
+   await fresh.waitForSelector('iframe');
+   assert.equal(await fresh.locator('#share').count(),0);
+   assert.ok(await fresh.isVisible('#trackingNotice'));
+   await fresh.click('#hideNotice');
+   const saved=()=>fresh.waitForResponse(r=>r.url().endsWith('/api/community')&&r.ok()&&r.request().postDataJSON().action==='save');
+   await Promise.all([saved(),fresh.click('#heart')]);
+   assert.equal(attempts.length,2);
+   assert.equal(attempts[0].event.id,attempts[1].event.id);
+   assert.equal(attempts[1].event.mode,'personal');
+   assert.equal((await call(1)).players,4);
+   await Promise.all([fresh.waitForNavigation(),fresh.click('#mode')]);
+   await fresh.waitForSelector('iframe');
+   assert.equal(await fresh.textContent('#mode'),'Original');
+   assert.equal(await fresh.isVisible('#trackingNotice'),false);
+   await fresh.waitForTimeout(1800);
+   const original=fresh.waitForResponse(r=>r.url().endsWith('/api/community')&&r.ok()&&r.request().postDataJSON().event?.mode==='original');
+   await Promise.all([original,fresh.click('#next')]);
+   const last=attempts.at(-1);
+   assert.equal(last.token,attempts[0].token);
+   assert.equal(last.event.mode,'original');
+   assert.equal(last.event.kind,'Quick skip');
+   assert.equal((await call(1)).stats.original.visits,1);
+   console.log('PASS automatic tracking, retry, token persistence, Original mode and opt-out migration');
    assert.deepEqual(errors,[]);
    console.log('PASS five profiles, personalized peers, caps, deduplication, lock, comparison, reset and stale writes');
  }finally{await browser.close()}

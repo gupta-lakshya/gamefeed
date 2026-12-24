@@ -9,6 +9,7 @@ page.setDefaultTimeout(30000)
 const g=games[n-1],r={n,title:g.title,errors:[]}
 try{
 await page.route('https://fonts.googleapis.com/**',route=>route.request().frame()===page.mainFrame()?route.abort():route.continue())
+await require('./mock-community.cjs')(page)
 await page.goto('http://127.0.0.1:8173/',{waitUntil:'domcontentloaded'})
 await page.locator('.card').nth(n-1).evaluate(el=>el.scrollIntoView({behavior:'instant'}))
 page.on('response',x=>{if(x.request().resourceType()==='document'&&x.frame().parentFrame()===page.mainFrame())r.status=x.status()})

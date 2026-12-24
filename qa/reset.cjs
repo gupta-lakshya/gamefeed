@@ -25,7 +25,8 @@ console.log('30s and 30min first visits both +1. Repeat engagement capped at +5.
   page.setDefaultTimeout(7000)
   const url=process.argv[2]||'http://127.0.0.1:8173/'
   await page.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort())
-  await page.goto(url)
+  await require('./mock-community.cjs')(page)
+await page.goto(url)
   await page.waitForSelector('iframe')
   await page.click('#debug')
   await page.click('#heart')

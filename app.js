@@ -177,7 +177,7 @@ function finishView() {
   if (!v) return;
   tickView();
   const result=outcome(v,personal);
-  community.log(v.game,result,v.effective,v.decision);
+  community.log(v.game,personal?result:outcome(v,true),v.effective,v.decision);
   recent.unshift([v.game.title,result,seconds(v.load),v.focuses,seconds(v.effective)]);
   recent.length=Math.min(20,recent.length);
   viewing=null;
@@ -268,6 +268,7 @@ toggle.onclick=()=>{
   panel.hidden=!panel.hidden;
   document.body.classList.toggle('inspecting',!panel.hidden);
   toggle.setAttribute('aria-expanded',String(!panel.hidden));
+  if(!panel.hidden)community.refresh();
   toggle.blur();
   renderPanel();
 };

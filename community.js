@@ -14,28 +14,38 @@ function blend(m,session,data){
   return m;
 }
 function communityClient(){
-  const share=input('share'),hybrid=input('hybrid'),status=input('sync');
+  const hybrid=input('hybrid'),status=input('sync');
   const x=input('xRank');
   x.disabled=!personal;
   const key='gamefeed.community';
   let token,data,version=0,timer,resetting=false;
   const session=new Map();
   function read(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+  const newToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
+  function persist(){
+    try{localStorage.setItem(key,JSON.stringify({token,hybrid:hybrid.checked,x:x.checked}))}
+    catch{storageOK=false}
+  }
   function restore(){
     const prefs=read();
-    token=prefs?.token;
-    share.checked=!!prefs?.enabled;
+    token=/^[a-f0-9]{64}$/.test(prefs?.token)?prefs.token:newToken();
     x.checked=!!prefs?.x;
     hybrid.checked=!x.checked&&!!prefs?.hybrid;
-    hybrid.disabled=!share.checked||!personal;
-    share.disabled=!personal;
+    hybrid.disabled=!personal;
+    if(token!==prefs?.token||Object.hasOwn(prefs||{},'enabled'))persist();
     data=null;version++;
-    status.textContent=!personal?'Paused in Original mode':share.checked?'Connecting…':'Local only';
+    status.textContent='Connecting…';
     input('aggregate').textContent='';
   }
   restore();
-  const active=()=>personal&&share.checked&&token&&!resetting;
-  const using=()=>active()&&hybrid.checked&&data;
+  const active=()=>!!token&&!resetting;
+  const notice=input('trackingNotice');
+  try{notice.hidden=localStorage.getItem('gamefeed.notice.v1')==='seen'}catch{}
+  input('hideNotice').onclick=()=>{
+    notice.hidden=true;
+    try{localStorage.setItem('gamefeed.notice.v1','seen')}catch{}
+  };
+  const using=()=>personal&&active()&&hybrid.checked&&data;
   async function post(action,event){
     const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({token,action,event}),keepalive:action==='save',signal:AbortSignal.timeout(12000)});
@@ -48,7 +58,7 @@ function communityClient(){
     updateQueue('Community offline');
   }
   async function refresh(){
-    if(!active()||document.hidden)return;
+    if(!active()||document.hidden||(panel.hidden&&!(personal&&(hybrid.checked||x.checked))))return;
     const id=++version;
     try{
       const next=await post('read');
@@ -61,23 +71,62 @@ function communityClient(){
       if(changed&&(using()||x.checked))updateQueue('Community updated');
     }catch{if(id===version)offline()}
   }
-  share.onchange=hybrid.onchange=x.onchange=e=>{
+  hybrid.onchange=x.onchange=e=>{
     if(e.target===x&&x.checked)hybrid.checked=false;
     if(e.target===hybrid&&hybrid.checked)x.checked=false;
-    if(share.checked&&!token)token=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
-    if(!share.checked)hybrid.checked=false;
-    try{localStorage.setItem(key,JSON.stringify({token,enabled:share.checked,hybrid:hybrid.checked,x:x.checked}))}
-    catch{restore();status.textContent='Browser storage unavailable';return}
-    hybrid.disabled=!share.checked;
-    if(viewing&&!share.checked)viewing.decision={skip:true};
-    if(!share.checked){restore();session.clear()}
-    else if(!data){status.textContent='Connecting…';refresh()}
+    persist();
+    if(!data){status.textContent='Connecting…';refresh()}
     updateQueue(x.checked?'X-style ranking':hybrid.checked?'Hybrid ranking':'Personal ranking');
   };
   window.addEventListener('storage',e=>{
-    if(e.key===key){restore();session.clear();updateQueue('Community preferences changed');refresh()}
+    if(e.key===key){
+      const previous=token;
+      restore();
+      if(previous!==token){discard();session.clear();if(viewing)viewing.decision={skip:true}}
+      updateQueue('Community preferences changed');refresh();
+    }
   });
-  setInterval(()=>{if(active()&&(hybrid.checked||x.checked))refresh()},60000);
+  setInterval(refresh,60000);
+  // Replay transient failures with the same event IDs. The server deduplicates them.
+  const pendingKey='gamefeed.pending.v1';
+  let sending=false,retry,delay=1500;
+  const pending=new Map();
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(pendingKey));
+    if(saved?.token===token)for(const event of saved.events.slice(-100))pending.set(event.id,event);
+  }catch{}
+  function checkpoint(){
+    try{
+      if(!pending.size)sessionStorage.removeItem(pendingKey);
+      else sessionStorage.setItem(pendingKey,JSON.stringify({token,events:[...pending.values()]}));
+    }catch{}
+    input('pending').textContent=pending.size?pending.size+' events waiting to sync':'';
+  }
+  function discard(){
+    clearTimeout(retry);pending.clear();checkpoint();
+  }
+  async function flush(){
+    if(sending||!active()||!pending.size)return;
+    sending=true;
+    clearTimeout(retry);
+    const current=token;
+    try{
+      while(active()&&current===token&&pending.size){
+        const event=pending.values().next().value;
+        await post('save',event);
+        pending.delete(event.id);checkpoint();delay=1500;
+      }
+      clearTimeout(timer);timer=setTimeout(refresh,900);
+    }catch{
+      if(active()&&current===token){
+        version++;offline();
+        retry=setTimeout(flush,delay);delay=Math.min(60000,delay*2);
+      }
+    }finally{sending=false}
+  }
+  window.addEventListener('online',flush);
+  window.addEventListener('pageshow',flush);
+  queueMicrotask(()=>{checkpoint();flush()});
   function log(game,kind,ms=0,decision){
     if(!active()||decision?.skip)return;
     const card=cards.find(c=>c._game===game);
@@ -88,22 +137,19 @@ function communityClient(){
       if(kind!=='Unlike')session.set(game.id,kind==='Quick skip'?{skips:1}:{liked:true});
       if(session.size>5)session.delete(session.keys().next().value);
     }
-    const current=token;
-    post('save',event).then(()=>{
-      if(!active()||current!==token)return;
-      clearTimeout(timer);timer=setTimeout(refresh,900);
-    }).catch(()=>{if(active()&&current===token){version++;offline()}});
+    if(pending.size>=100)pending.delete(pending.keys().next().value);
+    pending.set(event.id,event);checkpoint();flush();
   }
   function snapshot(card){
     if(!active())return {skip:true};
-    return {mode:x.checked?'x-v1':using()?'hybrid':'personal',position:cards.indexOf(card)+1,
+    return {mode:!personal?'original':x.checked?'x-v1':using()?'hybrid':'personal',position:cards.indexOf(card)+1,
       discovery:!!card?._decision.discovery,score:card?._decision.score||0};
   }
   async function reset(){
     if(token){
       resetting=true;version++;
-      try{await post('reset');localStorage.setItem(key,JSON.stringify({x:x.checked}));token=null}
-      catch{resetting=false;alert('Database reset failed. Your profile is unchanged. Please retry when connected.');return false}
+      try{await post('reset');discard();token=newToken();persist()}
+      catch{resetting=false;flush();alert('Database reset failed. Your profile is unchanged. Please retry when connected.');return false}
     }
     return true;
   }
@@ -115,7 +161,7 @@ function communityClient(){
   function explain(){
     const card=cards.slice(frontier+1+lock.size()).find(c=>!c._decision.discovery);
     const d=card?._decision;
-    input('scoreTrace').hidden=!personal||(!x.checked&&!share.checked);
+    input('scoreTrace').hidden=!personal||(!x.checked&&!hybrid.checked);
     if(d?.trace){
       input('breakdown').textContent=card._game.title+' · '+xExplain(d.trace)+
         ' · diversity '+d.diversity+' · seen '+d.novelty+' · final '+d.score.toFixed(2);

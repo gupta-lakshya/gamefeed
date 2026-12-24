@@ -6,15 +6,16 @@ Local game discovery and recommendation experiment based on the Taskies Games fe
 
 With Node.js 24 installed, run `npm ci`, then `node server.cjs` or double-click `start.cmd` on Windows. Open http://127.0.0.1:8173/ in a browser with internet access.
 
-Use **For you** to personalize upcoming games, **Original** for the captured order, and **Dev** to inspect estimated engagement. Likes and personal preferences remain in local storage. Optional shared ranking is available in **Dev → Community ranking**.
+Use **For you** to personalize upcoming games, **Original** for the captured order, and **Dev** to inspect estimated engagement. The personal profile stays in local storage. All live feed modes automatically send new feedback and completed visits to PostgreSQL. A dismissible first-use notice explains tracking. **Dev → Community ranking** shows connection status, pending saves and aggregate results.
 
 ## Community experiment
 
 Set DATABASE_URL in the ignored project .env to a Neon PostgreSQL connection string. The local server loads it at startup. Vercel needs its own server-side environment variable. The first API request creates gf_players and gf_events. For offline tests set EMBEDDED_DB=1 before starting the server to use PGlite in .gamefeed-db instead.
 
-Enable Share activity on each test browser. Turn Hybrid ranking on and off to compare the same upcoming games. Original pauses sharing. Disable Lock next 5 to see immediate movement. Community refreshes after writes and every minute in an active hybrid tab. The current game stays mounted.
+Tracking starts without opening Dev, including for browsers with the former sharing switch off. Existing local feedback is never backfilled. Turn Hybrid ranking on and off to compare the same upcoming games. Original keeps catalog order and labels its visits separately. Disable Lock next 5 to see immediate movement. Community refreshes after writes and every minute in an active hybrid tab. The current game stays mounted.
 
-- Each participating browser gets a random token. Only its hash is stored on the server. A reset revokes that hash and deletes its events. Clearing browser storage first loses access to the remote reset.
+- Each live feed browser gets a random token. Only its hash is stored on the server. A reset revokes that hash and deletes its events. Clearing browser storage first loses access to the remote reset.
+- Events are sent when feedback changes or a visit ends. Up to 100 unsent events are buffered per tab in session storage and retried with the same IDs. Closing a disconnected tab can lose unsent events. The feed remains usable during outages. Reset requires the database to confirm deletion before the browser rotates its identity.
 - Completed views and like changes include position, rank score, discovery status, ranking mode and up to 30 seconds of estimated engagement. The profile uses confidence thresholds. No iframe contents are collected.
 - The read window is the newest 5,000 events within 30 days. Older rows remain until reset. A player contributes at most one vote per game, using the latest like state and latest qualifying visit or skip. Other players supply popularity with five neutral prior votes. Trend compares two consecutive 24-hour windows.
 - With all inputs available the weights are 40% personal, 25% peers, 15% popularity, 10% recent session and 10% trend. Missing inputs are excluded and weights rescaled. Peer similarity uses shared positive games divided by the geometric mean of positive counts, excluding the candidate. At least two shared games and two matching peers are required.
@@ -25,14 +26,14 @@ Run `node qa/community.cjs` to test five identities, ranking and reset with in-m
 
 ## X-style ranking experiment
 
-Turn on **X-style ranking** in Dev or the playground. This switches off the hybrid blend. The main feed can use shared aggregates when Share activity is enabled. The playground works from its demo profile alone. Both keep the existing discovery, diversity, seen and lock controls.
+Turn on **X-style ranking** in Dev or the playground. This switches off the hybrid blend. The main feed uses shared aggregates when available. The playground works from its demo profile alone. Both keep the existing discovery, diversity, seen and lock controls.
 
 The JavaScript implementation in engine.js adapts the multiplicative branch of [X's value model](https://github.com/xai-org/x-algorithm/blob/7e15606a396122627075f34345461fa9090c8ac2/xai-value-model/scoring.rs) at 7e15606. Gamefeed supplies its own estimates and settings.
 
 1. Score the full eligible catalog. Estimate like, play, replay, skip and normalized dwell using tag affinity and optional peer, popularity, trend and recent activity. Shrink per-game observations toward eight prior observations. Each other browser contributes at most once per game. The percentages are heuristic estimates until evaluated on held-out traffic.
 2. Combine 0.5 + 6 × like + 4 × play + 3 × replay − 5 × explicit negative feedback. For nonnegative results multiply by (1 + skip)⁻² and (1 + 0.8 × dwell), then add 0.001. Route negative values through the small offset range. Dwell is a fraction of 30 weighted seconds.
 3. In descending score order, multiply by 0.5 + 0.5 × 0.6ᵏ for k higher-ranked games from the same creator. Apply Gamefeed's queue rules. The dashboard explains the first flexible pick. Playground rows show individual calculations.
-4. The backend records x-v1 separately when sharing is on. Compare estimated plays per visit against the two existing modes. No X weights, private data, trained Phoenix model or production settings are included.
+4. The backend records x-v1 separately. Compare estimated plays per visit against Personal, Hybrid and Original. No X weights, private data, trained Phoenix model or production settings are included.
 
 Run `node qa/x-ranker.cjs` with the local server running.
 

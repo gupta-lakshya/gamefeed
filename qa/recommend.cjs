@@ -4,6 +4,7 @@ const browser=await chromium.launch({channel:'chrome',chromiumSandbox:true})
 try{
 const p=await browser.newPage()
 await p.route('https://**',r=>r.abort())
+await require('./mock-community.cjs')(p)
 await p.goto('http://127.0.0.1:8173/')
 const order=async()=>{
  await p.locator('.card').nth(71).waitFor({state:'attached'})

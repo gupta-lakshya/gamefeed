@@ -259,6 +259,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 @keyframes nudge    { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 @media (max-width: 640px) { .scroll-hint { right: 66px; font-size: 0.82rem; padding: 8px 12px; } }
 
+#trackingNotice:not([hidden]){position:fixed;z-index:48;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:min(490px,calc(100% - 32px));padding:12px 16px;color:#f2f6fa;background:#11171ef7;border:1px solid #ffffff25;border-radius:16px;font:12px/1.5 system-ui;box-shadow:0 6px 26px #0005}
+#hideNotice{color:#80e6c1;white-space:nowrap;font-weight:600;cursor:pointer;background:none;border:none;padding:8px}
 #prefs{top:16px;right:16px;padding:0 10px;gap:0}
 #prefs button{color:white;font:inherit;padding:10px 7px;cursor:pointer;background:none;border:0}
 #prefs #heart{font-size:21px;line-height:1;padding:7px}
@@ -303,6 +305,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 </style>
 </head>
 <body>
+<aside id="trackingNotice" aria-label="Activity tracking">
+  <span>Gamefeed records likes, skips and estimated playtime under a random browser ID to improve recommendations. Clear activity in Dev → Reset feed.</span>
+  <button id="hideNotice" aria-label="Dismiss activity notice">Got it</button>
+</aside>
 
 <!-- The feed. One game per screen, edge to edge. Cards are built by games.js. -->
 <main id="feed" class="feed" tabindex="-1"></main>
@@ -377,10 +383,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 </div>
 <button type="button" id="lockNext" aria-pressed="true">Lock next 5 · On</button><button type="button" id="resetFeed">Reset feed</button></div>
 <label style="display:block;margin-top:12px"><input type="checkbox" id="xRank"> X-style ranking</label>
-<p>Estimate likes, plays, replays, skips and dwell. Community signals are optional.</p>
+<p>Estimate likes, plays, replays, skips and dwell. Includes community signals when available.</p>
 <details id="network"><summary style="cursor:pointer;color:#80e6c1;padding:12px 0">Community ranking</summary>
-<p>Opt in to share a random browser ID, likes, visit outcomes, capped engagement and ranking decisions with Gamefeed. Reset feed deletes your recorded events.</p>
-<label><input type="checkbox" id="share"> Share activity</label>
+<p>Activity tracking is on in every feed mode. Gamefeed stores a hashed browser ID, feedback, visit outcomes, capped engagement, feed position and ranking decisions. Reset feed deletes recorded events for this browser.</p>
+<p id="pending" role="status"></p>
 <label><input type="checkbox" id="hybrid" disabled> Hybrid ranking</label>
 <p id="sync"></p><p id="aggregate"></p>
 </details>
