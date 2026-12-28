@@ -2,6 +2,10 @@
 
 Local game discovery and recommendation experiment based on the Taskies Games feed. The interface and catalog are adapted from https://taskies.tech/games. Games run in third-party frames and remain hosted by their creators.
 
+## How Gamefeed works
+
+[Read the architecture guide](docs/Gamefeed-Architecture.md) for the player journey, 12 diagrams, ranking formulas and a comparison with X. For presentations, download the [offline HTML version](docs/Gamefeed-Architecture.html) and open it in a browser.
+
 ## Run locally
 
 With Node.js 24 installed, run `npm ci`, then `node server.cjs` or double-click `start.cmd` on Windows. Open http://127.0.0.1:8173/ in a browser with internet access.
